@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Selected the target by three-gate competition search on pq-theory (GRAND/guessing, burst, OSD, Shamir/packed sharing, Welch-Berlekamp, ISD and CSS families were already occupied by open PRs, so the Pellikaan error-correcting-pair family was chosen), stated the exact product-orthogonality frontier a+b+k<=n+1 with monomial sharpness and the t-error pair iff 2t<=n-k, anchored the root theorem to the pinned CompPoly ReedSolomon encoder with the frontier instantiated for its codewords, proved it in Lean 4.36.0 (Lagrange weight identity extracting the X^(n-1) coefficient, degree bookkeeping for the triple product), verified locally exit 0 with axioms propext/Classical.choice/Quot.sound only.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b"
+  },
+  "claim": "For a Reed-Solomon code of dimension k<=n on n>=1 distinct evaluation points over any field, with Lagrange weights v_i = (prod_{j!=i} (x_i-x_j))^{-1}, the componentwise product of the dimension-a and dimension-b evaluation codes is orthogonal to every dimension-k codeword under the v-weighted inner product whenever a+b+k<=n+1: for all f,g,p of degree <a,<b,<k, sum_i v_i f(x_i)g(x_i)p(x_i)=0. This frontier is exact: at a+b+k=n+2 (a,b,k>=1) the monomials X^(a-1),X^(b-1),X^(k-1) give weighted sum exactly 1, so no larger pair fits. Consequently a Reed-Solomon error-correcting pair in this family correcting t errors (dimension conditions t<a, t<=b, product condition a+b+k<=n+1) exists iff 2t<=n-k, attained at a=t+1,b=t: the full unique-decoding radius is exactly the Pellikaan pair frontier. The same product orthogonality holds for codewords of the pinned CompPoly encoder: for every CompPoly.ReedSolomon.Domain D and message msg, sum_i v_i f(D_i)g(D_i)(encode D msg)_i=0 whenever a+b+k<=D.n+1, and each encoded entry is the CompPoly message polynomial evaluated at the domain node.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-error-correcting-pair-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-error-correcting-pair-frontier.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "The pair is the evaluation-code family A=RS(a), B=RS(b) with the v-weighted dual; no claim is made about error-correcting pairs outside this family, about algebraic-geometry codes beyond Reed-Solomon, or about the decoding algorithm's complexity. The t-error statement is the exact parameter frontier for the pair conditions, not a new unique-decoding radius. No milestone statement is claimed.",
+  "novelty": "No credited submission, no indexed brick, and no open or merged pull request on pq-theory mentions error-correcting pairs or Pellikaan (searched the credited-claims text of 576 credited items, 377 indexed bricks via pnp bricks --query pellikaan/error-correcting, and GitHub PR search for error-correcting pair/pellikaan on 2026-12-15; zero hits in every gate). Neighbouring decoding families are occupied (GRAND guessing #1300, OSD #1309, Welch-Berlekamp #421, Lee-Brickell ISD #1101, Chase/GMD reliability trials, burst, permutation and Lee/asymmetric regimes), but none states the Pellikaan pair mechanism: a product code landing in the weighted dual, with the exact dimension frontier a+b+k<=n+1, monomial sharpness at a+b+k=n+2, and the resulting pair-existence iff 2t<=n-k. The root theorem is anchored to the pinned Policy v7 upstream CompPoly encoder (CompPoly.ReedSolomon.encode/messagePoly on CompPoly.ReedSolomon.Domain, CompPoly afb9b136): upstream defines the encoder and its entrywise evaluation but states no product orthogonality, dual membership, or error-correcting-pair frontier for its codewords; that frontier, for both abstract evaluation codes and CompPoly-encoded codewords, is the new step here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1300: GRAND noise-guessing decoding query frontier; open PR #1309: ordered-statistics decoding frontier",
+      "relationship": "Those guess noise patterns or reliability-ordered information sets. This package is the algebraic pair mechanism: the product of two auxiliary evaluation codes lies in the weighted dual exactly up to a+b+k=n+1, which is what makes Pellikaan decoding possible; no guessing order or information set appears."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #421: Welch-Berlekamp key-equation agreement budget",
+      "relationship": "Welch-Berlekamp solves one key equation for a single received word. The error-correcting pair is a code-level structure (two auxiliary codes whose product is dual-orthogonal) with an exact dimension frontier and sharpness, not a per-word equation budget."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited dual-distance results (RS dual distance k+1, Wei duality d_r=n-k+r)",
+      "relationship": "Those fix the dual code's distance/weights. Here the dual is used through its Lagrange-weight form to host a product of two codes; the exact frontier a+b+k<=n+1 and the pair iff 2t<=n-k are not stated there."
+    },
+    {
+      "reference": "Classical Pellikaan error-correcting pairs for algebraic-geometry codes (1992)",
+      "relationship": "The pair concept is classical; the contribution is the machine-checked exact frontier for Reed-Solomon codes over any field with the weighted-dual identity proved from Lagrange interpolation, monomial sharpness, and instantiation for the pinned CompPoly encoder, none of which is in the credited ledger or bricks index."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Three-gate search on 2026-12-15: (1) credited ledger -- 576 credited claims searched for error-correcting pair/pellikaan/compressed sensing/group testing/cauchy/disperser, zero hits for the pair family; (2) bricks index -- pnp bricks --query pellikaan and --query error-correcting on pq-theory, 377 indexed bricks, zero matches; (3) GitHub PR search (open+closed) for error-correcting pair/pellikaan, zero PRs, while neighbouring families GRAND #1300, OSD #1309, Welch-Berlekamp #421, ISD #1101 are occupied. Anchored to pinned CompPoly afb9b136 ReedSolomon.encode per Policy v7 target rule; lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Read at main on 2026-12-15 before choosing the target; credited/open/closed/brick searches the same day found zero error-correcting-pair/Pellikaan hits.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "relationship": "Defines the T5 territory this result sits in; the ladder lists Johnson-regime, beyond-Johnson, small-field and finite-counterexample rungs, none of which is the Pellikaan error-correcting-pair frontier.",
+        "title": "pq-theory Summit T5 Reed-Solomon proximity gaps ladder"
+      }
+    ]
+  },
+  "research_direction": "Summit T5 Reed-Solomon error-correcting pairs: exact Pellikaan product-orthogonality frontier a+b+k<=n+1 and pair iff 2t<=n-k",
+  "schema_version": 3,
+  "title": "Summit T5: exact Reed-Solomon error-correcting-pair (Pellikaan) frontier a+b+k<=n+1, monomial sharpness, pair iff 2t<=n-k"
+}
