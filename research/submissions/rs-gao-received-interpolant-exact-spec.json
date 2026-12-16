@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Selected the target by three-gate competition search on pq-theory Summit T5: the pinned CompPoly Gao decoder input function receivedInterpolant had zero hits in credited slugs, bricks, and PR titles/search, while Gao decoder (open #1616), Gao nodal modulus (open #1868), GRAND (open #1757, closed #1300) and Johnson list bounds (open #842) are occupied and were avoided. Stated the exact-spec of receivedInterpolant: agreement-set divisibility iff, uniqueness iff degree below block length, sharpness of the degree bound via nodal multiples, full degree spectrum below n, and the encode/messagePoly frontier at k versus n. Proved it in Lean 4.36.0 (pairwise-coprime linear factors for divisibility, root counting for uniqueness, coefficient extraction for the k/n frontier), verified locally exit 0 with axioms propext/Classical.choice/Quot.sound only.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b"
+  },
+  "claim": "Summit T5 Reed-Solomon proximity gaps, list-membership proximity certificate for the pinned CompPoly Gao decoder input receivedInterpolant (the T5 ladder's Johnson-regime and beyond-Johnson list-size rungs both quantify over the list of degree-<k polynomials agreeing with a received word r on a large set S; this pins down exactly, in the pinned decoder's own input function, when a polynomial is in that list), exact-spec with 0 extra hypotheses beyond a nonempty domain: for a domain D of n>=1 distinct nodes and any received word r, writing g for (receivedInterpolant D r).toPoly, (1) for every polynomial p and every agreement set S, p agrees with r on all of S iff the nodal product over S divides p-g, so the full interpolant fibre is exactly g plus nodal multiples; (2) p=g iff p.natDegree<n and p interpolates r at every node; (3) the degree bound is sharp: for every nonzero h, g+(nodalPoly D).toPoly*h still interpolates r everywhere but has natDegree at least n; (4) every degree d<n is attained, with X^d itself the received interpolant of its node values; (5) the encoder frontier is exact: receivedInterpolant D (encode D msg)=messagePoly msg iff every message coefficient at index j with n<=j<k vanishes, so recovery of the message polynomial from its codeword holds exactly below the block-length boundary and fails exactly on the tail coefficients. (6) receivedInterpolant is exactly linear in the received word: pointwise sums of received words map to sums of interpolants; (7) the quotient degree is exact: if p-g=(nodal product over S)*h with h nonzero then (p-g).natDegree=|S|+h.natDegree. Ladder connection: for every agreement threshold t, a degree-<k polynomial p is in the T5 proximity list around r at agreement >=t iff some S with |S|>=t has nodal_S dividing p-g, so list membership at any Johnson or beyond-Johnson radius is exactly a nodal-divisibility certificate against the pinned Gao input g, and the uniqueness iff, nodal-multiple sharpness, degree spectrum, linearity and the exact k-versus-n message-recovery boundary delimit that certificate with no slack. This is the decoder-input frontier of the T5 ladder, not a restatement of Lagrange interpolation: upstream proves only that g interpolates r with degree <n.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-gao-received-interpolant-exact-spec.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-gao-received-interpolant-exact-spec.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "This specifies the Gao decoder interpolation input receivedInterpolant exactly as the T5 list-membership proximity certificate; it does not reprove Gao decoding correctness, does not itself bound list sizes inside the Johnson radius (it characterizes list membership exactly, which any such bound over the pinned decoder input must pass through), and the degree spectrum is for degrees strictly below the block length n. No T5 summit/milestone statement is claimed.",
+  "novelty": "Three-gate search on 2026-12-16: (1) credited ledger, 480 submission slugs on research searched -- receivedinterpolant/interpolant/gao/nodal/lagrange-interpol all 0 hits; (2) bricks index, 478 indexed bricks -- queries 'received interpolant exact fibre', 'Gao receivedInterpolant divisibility', 'interpolant degree spectrum reed solomon' and symbols receivedInterpolant/RsInterpolantExact all 0 matched; (3) GitHub PRs, 1897 open+closed titles searched -- receivedinterpolant/interpolant 0, gao 2 (open #1868 rational reconstruction over the Gao nodal modulus, open #1616 Gao decoder unique-decoding list bridge), nodal 2 (#1868 and open #1696 two-valued threshold list), and PR search receivedInterpolant/RsInterpolantExact/'received interpolant' all 0. GRAND (open #1757, closed #1300) and Johnson (141 title hits, list bound open #842) were avoided as occupied. Upstream CompPoly proves only that receivedInterpolant interpolates r and has degree <n; the agreement-set divisibility iff, the uniqueness iff, nodal-multiple sharpness, the full degree spectrum, and the exact k-versus-n encode recovery frontier are the new exact-spec here, anchored to the pinned Policy v7 declarations CompPoly.ReedSolomon.Gao.receivedInterpolant/nodalPoly and CompPoly.ReedSolomon.encode/messagePoly. T5 ladder placement and textbook exclusion: plain Lagrange interpolation (existence of g, degree <n) is upstream and is not claimed; the new content is the proximity-facing exact-spec of this pinned function -- agreement-set divisibility iff as the list-membership certificate for the Johnson/beyond-Johnson list around an arbitrary received word, uniqueness iff, sharpness of the degree bound, full degree spectrum, exact linearity, quotient-degree exactness, and the k/n encode-recovery frontier -- none of which appears in the credited ledger, bricks, or open/merged PRs searched above, and each stated iff-exact with 0 extra hypotheses so the certificate has no slack at any radius.",
+  "prior_art": [
+    {
+      "reference": "CompPoly pinned GaoCorrectness: receivedInterpolant_eval_node and receivedInterpolant_degree_lt (interpolates r, degree <n); Gao decode_sound/decode_eq_some/decode_unique",
+      "relationship": "Upstream gives the two defining properties and decoder correctness within the unique-decoding radius. Here the function itself is specified exactly: agreement on any set S iff nodal_S divides p-g, uniqueness iff degree<n plus interpolation, sharpness via nodal multiples, degree spectrum, and the encode recovery frontier at k=n. No decoder radius statement is repeated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open #1616: CompPoly Gao decoder unique-decoding list bridge; open #1868: rational-reconstruction exact frontier over pinned CompPoly Gao nodal modulus",
+      "relationship": "Those occupy Gao decoding/list bridging and rational reconstruction modulo the nodal polynomial. This result is about the other decoder input, receivedInterpolant, which neither states: its fibre, uniqueness, spectrum and message-recovery boundary."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open #1757 / closed #1300: GRAND noise-guessing decoding query frontier; open #842: Johnson-regime Reed-Solomon list-size bound",
+      "relationship": "GRAND and Johnson bound decoding queries and list sizes around arbitrary centres. This is an exact-spec of a pinned decoder function on the T5 ladder, not a query or list-size bound, and was chosen because those families are occupied."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rational/few-valued/algebraic-curve centre proximity results (e.g. #42/#405/#356, #876) and Chase/GMD reliability decoding in judging",
+      "relationship": "Centre-structure proximity dichotomies classify codewords near a structured centre. Here there is no structured centre: the received word is arbitrary and the classification is of all polynomials agreeing with it, via exact divisibility by the agreement nodal product."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Read at main on 2026-12-16 before choosing the target; credited/brick/PR searches the same day found zero receivedInterpolant hits.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "relationship": "Defines the T5 territory this result sits in; the ladder lists Johnson-regime, beyond-Johnson, small-field and finite-counterexample rungs, and the Gao decoder input exact-spec is an uncovered small function on that ladder.",
+        "title": "pq-theory Summit T5 Reed-Solomon proximity gaps ladder"
+      }
+    ],
+    "discovery_basis": "Three-gate search on 2026-12-16: (1) credited ledger -- 480 submission slugs, receivedinterpolant/interpolant/gao/nodal/lagrange-interpol 0 hits; (2) bricks index -- 478 bricks, three queries and two symbols (receivedInterpolant, RsInterpolantExact) 0 matched; (3) GitHub PRs -- 1897 open+closed titles, receivedinterpolant/interpolant 0, gao 2 (open #1868/#1616), nodal 2, grand 3 (open #1757, closed #1300 avoided), johnson 141 (open #842 avoided); PR search receivedInterpolant/RsInterpolantExact/'received interpolant' 0. Anchored to pinned CompPoly Gao.receivedInterpolant/nodalPoly and ReedSolomon.encode/messagePoly per Policy v7 target rule; lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "research_direction": "Summit T5 RS proximity gaps, Johnson list-membership certificate: exact-spec of pinned CompPoly Gao receivedInterpolant, agreement divisibility, k/n frontier",
+  "schema_version": 3,
+  "title": "Summit T5: exact receivedInterpolant proximity certificate, agreement iff nodal divisibility, uniqueness iff deg<n, sharp, spectrum, k/n frontier"
+}
