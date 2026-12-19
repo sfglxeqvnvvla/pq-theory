@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon projected-code puncturing exact frontier: projection is RS on subdomain, injective iff min(deg,n) at most |T|",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib Reed-Solomon code and projected-code API (imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic], ArkLib@08dd9464): LinearCode.projectedCodeSubmod, LinearCode.restrictLinear and ReedSolomon.code. RsProjExact.result proves, for every finite index type, field, evaluation domain, degree deg and coordinate set T, with 0 hypotheses (no deg <= n, no T nonempty or proper): (1) projecting ReedSolomon.code domain deg to T is exactly ReedSolomon.code of the restricted domain at the same degree deg; (2) its dimension is exactly min deg |T|; (3) restriction of codewords to T is injective iff min deg n <= |T|; (4) the projection is the whole word space iff |T| <= deg; (5) it is zero iff deg = 0 or |T| = 0; (6) over a finite field the restriction kernel on codewords has exactly q^(min deg n - min deg |T|) elements; (7) sharpness: when |T| < min deg n some nonzero codeword restricts to zero on T and is nonzero at every coordinate outside T. Frontier connection (Summit T5, Reed-Solomon proximity): puncturing/projection to a coordinate set is the local-view operation proximity and list-decoding arguments apply to this code; this classifies it completely at every degree and every coordinate set, including the degenerate deg >= n, T empty and T = univ regimes, with exact dimension, injectivity, fullness, triviality and kernel-size thresholds.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib projected-code puncturing frontier for the Reed-Solomon code: searched 570 credited research/submissions slugs (projected/punctur-of-this-API: 0 hits), the live bricks index (564 indexed; queries 'ArkLib Reed Solomon projected code puncturing restriction exact' and 'Reed Solomon projectedCodeSubmod restrictLinear dimension exact', symbols ReedSolomon.code, Code.projectedCodeSubmod, projectedCodeSubmod, Code.restrictLinear, restrictLinear: 0 matches), all 2389 open+closed PR titles (max PR 2433) and GitHub PR search for projectedCodeSubmod (1 hit, the mcaError degree/radius frontier PR 2290, a different statement), restrictLinear (0 hits) on 2026-12-19. The nearest work is the credited ArkLib checkMatrix syndrome frontier (PR 2288, parity-check classification), the open ArkLib interpolate reconstruction frontier (PR 2430, reconstruction maps), the open ArkLib genMatrix frontier (PR 2351, generator-matrix encoding), the open ArkLib code-equality frontier (PR 2429, equality of codes at two degrees) and merged local-view agreement thresholds (PR 1919). None anchors to projectedCodeSubmod/restrictLinear on ReedSolomon.code or states the projection-equals-subdomain-code identity, the min deg |T| dimension, the injectivity/fullness/triviality thresholds or the exact restriction-kernel size.",
+  "prior_art": [
+    {
+      "reference": "merged PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjectivity and coset fibres",
+      "relationship": "Parity-check syndrome classification on the same pinned code, credited on this track. Projection/puncturing to a coordinate set is a different structural family: no checkMatrix or syndrome statement here."
+    },
+    {
+      "reference": "open PR 2430 Summit T5: ArkLib Reed-Solomon interpolate reconstruction exact frontier: remainder mod node polynomial, image degreeLT min(k,n), kernel span node",
+      "relationship": "Interpolation/reconstruction maps on the same pinned code, the claim currently in judging that this reserve backs up. No projectedCodeSubmod, restrictLinear, puncturing dimension or restriction-kernel statement there."
+    },
+    {
+      "reference": "open PR 2351 Summit T5 exact Reed-Solomon genMatrix frontier: transpose encoding injective iff deg at most domain size",
+      "relationship": "Generator-matrix encoding injectivity. Here the map classified is coordinate restriction of codewords to an arbitrary set T, with projection identity and kernel size q^(min deg n - min deg |T|)."
+    },
+    {
+      "reference": "open PR 2429 Summit T5: exact equality frontier of ArkLib Reed-Solomon codes, code alpha k = code alpha m iff min thresholds agree",
+      "relationship": "Equality of codes at two degrees on one domain. Here the domain itself is restricted: projected code equals the subdomain code, with dimension and restriction thresholds in |T|."
+    },
+    {
+      "reference": "merged PR 1919 Reed-Solomon local views: exact robust agreement threshold (k+1)(n-k-1)",
+      "relationship": "Agreement thresholds for local views. No projected-code identity, dimension formula or restriction injectivity/kernel classification there; this is the exact puncturing operation underneath such views."
+    },
+    {
+      "reference": "open PR 2290 Summit T5: exact degree and radius frontier of pinned ArkLib mcaError - degree monotone, line at zero code",
+      "relationship": "The only PR mentioning projectedCodeSubmod, inside an mcaError degree/radius statement. It does not classify the projected Reed-Solomon code itself."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/LinearCode.lean",
+      "relationship": "Pinned source of LinearCode.projectedCodeSubmod and LinearCode.restrictLinear; imported unchanged via ArkLib.Data.CodingTheory.ReedSolomon. ArkLib defines projection/restriction but states no Reed-Solomon puncturing identity, dimension or threshold classification."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib projected-code puncturing frontier (subdomain code, dimension, restriction kernel)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/LinearCode.lean",
+        "title": "ArkLib linear codes: projected code and restriction (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines LinearCode.projectedCodeSubmod, projectedWord and restrictLinear; imported and classified here on ReedSolomon.code.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-19 found no projected-code puncturing frontier for the Reed-Solomon code."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib Reed-Solomon codes (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines ReedSolomon.code and evalOnPoints; imported and classified here under projection.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; same search as above."
+      }
+    ],
+    "discovery_basis": "Searched 570 credited research/submissions slugs (0 projected/puncturing-API hits), the live bricks index (564 indexed; two puncturing queries and symbols ReedSolomon.code/Code.projectedCodeSubmod/projectedCodeSubmod/Code.restrictLinear/restrictLinear: 0 matches), all 2389 open+closed PR titles (max PR 2433) and GitHub PR search (projectedCodeSubmod: only mcaError PR 2290; restrictLinear: 0) on 2026-12-19, choosing a family different from the credited checkMatrix syndrome result and the in-judging interpolate reconstruction claim, and avoiding the CompPoly ReedSolomon module missing from the isolated verifier. Nearest neighbours (PR 2288, 2430, 2351, 2429, 1919, 2290) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-rs-projected-code-puncturing-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-rs-projected-code-puncturing-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib projected-code puncturing frontier by credited/bricks/open+closed PR competition search, as a family different from the credited checkMatrix syndrome result and the in-judging interpolate reconstruction claim and with no CompPoly ReedSolomon import; stated and proved the projection-equals-subdomain-code identity, exact dimension min deg |T|, membership classification, restriction injectivity iff min deg n <= |T|, fullness iff |T| <= deg, triviality iff deg = 0 or |T| = 0, exact finite-field restriction-kernel size and sharp support witness in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 closable."
+  },
+  "limitations": "Puncturing/projection classification only: no list-decoding radius, proximity-gap, correlated-agreement or minimum-distance bound is claimed, and no milestone statement is claimed. The kernel-size component is stated over a finite field, as stated; all other components hold over any field with no hypotheses."
+}
