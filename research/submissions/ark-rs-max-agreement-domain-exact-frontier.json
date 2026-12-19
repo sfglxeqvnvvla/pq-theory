@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon maximal agreement domain exact frontier: agreement sets of codewords, floor min(deg,n) sharp",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib maximal-agreement-domain and Reed-Solomon code API (imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic], ArkLib@08dd9464): LinearCode.IsMaxAgreementDomain (Definition 6.3 of BCGM25 in the pinned source), LinearCode.projectedWord, LinearCode.projectedCodeSubmod and ReedSolomon.code. RsMaxAgreeExact.result proves, for every finite index type, field, evaluation domain, degree deg, word u and coordinate set T, with 0 hypotheses (no deg <= n, no T nonempty or proper): (1) T is a maximal agreement domain of u for the Reed-Solomon code iff T is the full agreement set {i | u i = c i} of some codeword c and min deg n <= |T|; (2) below that floor T is never maximal and every one-point extension still projects into the code; (3) two distinct maximal agreement domains meet in fewer than min deg n coordinates; (4) the codeword agreeing with u on a maximal domain is unique; (5) u is a codeword iff the full coordinate set is a maximal agreement domain; (6) the floor is sharp: for every deg and n some rational domain and word have a maximal agreement domain of size exactly min deg n. Frontier connection (Summit T5, Reed-Solomon proximity): maximal agreement domains are the objects correlated-agreement and proximity-gap arguments quantify over; this classifies them completely for the pinned code at every degree, including the degenerate deg = 0 and deg >= n regimes, with the exact size floor, intersection bound and uniqueness threshold.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib maximal-agreement-domain frontier for the Reed-Solomon code: searched 573 credited research/submissions slugs (agreement-domain/maxagreement: 0 hits), the live bricks index (567 indexed; query 'ArkLib maximal agreement domain Reed Solomon exact classification' and symbols Code.IsMaxAgreementDomain, IsMaxAgreementDomain, Code.IsMaxCADomain: 0 matches), all 2406 open+closed PR titles (max PR 2450) and GitHub PR search for IsMaxAgreementDomain and IsMaxCADomain (0 hits each) on 2026-12-19. The nearest work is the credited ArkLib checkMatrix syndrome frontier (PR 2288), the open ArkLib interpolate reconstruction frontier (PR 2430), the open ArkLib projected-code puncturing frontier (PR 2444), the open Code.jointAgreement radius frontier (PR 2433) and merged local-view agreement thresholds (PR 1919). None anchors to LinearCode.IsMaxAgreementDomain on ReedSolomon.code or states the agreement-set classification, the min deg n size floor and its sharpness, the distinct-domain intersection bound or codeword uniqueness on a maximal domain. ArkLib itself proves only that a maximal domain is contained in an agreement set and that agreement sets extend; the converse classification with the exact floor is the new content.",
+  "prior_art": [
+    {
+      "reference": "merged PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjective, coset fibres",
+      "relationship": "Parity-check syndrome classification on the same pinned code, credited on this track. Maximal agreement domains are a different structural family: no checkMatrix or syndrome statement here."
+    },
+    {
+      "reference": "open PR 2430 Summit T5: ArkLib Reed-Solomon interpolate reconstruction exact frontier: remainder mod node polynomial, image degreeLT min(k,n), kernel span node",
+      "relationship": "Interpolation/reconstruction maps on the same pinned code, a claim currently in judging. No IsMaxAgreementDomain classification, size floor or intersection bound there."
+    },
+    {
+      "reference": "open PR 2444 Summit T5: ArkLib Reed-Solomon projected-code puncturing exact frontier: projection is RS on subdomain, injective iff min(deg,n) at most |T|",
+      "relationship": "Puncturing/projection of the code to a coordinate set, the other claim currently in judging. Here the classified objects are maximal agreement domains of a word; the projection API appears only inside the pinned definition, and no projected-code identity or dimension formula is stated."
+    },
+    {
+      "reference": "open PR 2433 Summit T5: ArkLib Code.jointAgreement exact radius frontier: zero and saturation thresholds, quantisation, attained least radius k/n",
+      "relationship": "Joint-agreement radius thresholds for the general code API. It does not classify maximal agreement domains of the Reed-Solomon code or give the min deg n floor, intersection bound or sharpness witness."
+    },
+    {
+      "reference": "merged PR 1919 Reed-Solomon local views: exact robust agreement threshold (k+1)(n-k-1)",
+      "relationship": "Agreement thresholds for local views. No maximal-agreement-domain classification or floor there; this is the exact domain structure underneath such views."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/LinearCode.lean",
+      "relationship": "Pinned source of LinearCode.IsMaxAgreementDomain (Definition 6.3 [BCGM25]), projectedWord and projectedCodeSubmod; imported unchanged via ArkLib.Data.CodingTheory.ReedSolomon. ArkLib proves existence of a codeword agreeing on a maximal domain and extension of agreement sets, but no converse classification, size floor, intersection bound or sharpness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib maximal agreement domain frontier (agreement-set classification, min(deg,n) floor sharp)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/LinearCode.lean",
+        "title": "ArkLib linear codes: projected code and maximal agreement domains (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines LinearCode.IsMaxAgreementDomain, projectedWord and projectedCodeSubmod; imported and classified here on ReedSolomon.code.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-19 found no maximal-agreement-domain frontier for the Reed-Solomon code."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib Reed-Solomon codes (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines ReedSolomon.code and evalOnPoints; imported and classified here under maximal agreement domains.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; same search as above."
+      }
+    ],
+    "discovery_basis": "Searched 573 credited research/submissions slugs (0 agreement-domain hits), the live bricks index (567 indexed; maximal-agreement query and symbols Code.IsMaxAgreementDomain/IsMaxAgreementDomain/Code.IsMaxCADomain: 0 matches), all 2406 open+closed PR titles (max PR 2450) and GitHub PR search (IsMaxAgreementDomain: 0; IsMaxCADomain: 0) on 2026-12-19, choosing a family different from the credited checkMatrix syndrome result and the in-judging interpolate reconstruction and projected-code puncturing claims, and avoiding the CompPoly ReedSolomon module missing from the isolated verifier. A Schur/star-product candidate was rejected in the same search because open PR 800 already occupies it. Nearest neighbours (PR 2288, 2430, 2444, 2433, 1919) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-rs-max-agreement-domain-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-rs-max-agreement-domain-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib maximal agreement domain frontier by credited/bricks/open+closed PR competition search, as a family different from the credited checkMatrix syndrome result and the in-judging interpolate reconstruction and projected-code puncturing claims and with no CompPoly ReedSolomon import; stated and proved the agreement-set classification with exact min deg n floor, below-floor extendability, distinct-domain intersection bound, codeword uniqueness, full-set codeword criterion and rational sharpness witness in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 closable."
+  },
+  "limitations": "Maximal agreement domain classification only: no list-decoding radius, proximity-gap error bound, correlated-agreement error bound or minimum-distance bound is claimed, and no milestone statement is claimed. The sharpness component is stated over the rationals, as stated; all other components hold over any field with no hypotheses."
+}
