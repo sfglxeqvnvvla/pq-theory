@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon interpolate reconstruction exact frontier: remainder mod node polynomial, image degreeLT min(k,n), kernel span node",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib Reed-Solomon code (imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic], ArkLib@08dd9464) of the exact reconstruction frontier of the pinned interpolation maps ReedSolomon.interpolate and ReedSolomon.toPolynomial and the evaluation ring hom ReedSolomon.evalOnPointsRingHom. RsInterpExact.result proves, for every finite index type, field, evaluation domain and degree k, with 0 hypotheses (in particular no k <= n and no nonempty-domain assumption): (1) evaluating the interpolant of any word returns the word, and the interpolant has degree < n; (2) interpolating the evaluations of any polynomial p gives exactly p mod the node polynomial prod_t (X - domain t); (3) it gives p back iff degree p < n; (4) the image of interpolate is exactly degreeLT n; (5) the image of toPolynomial on ReedSolomon.code domain k is exactly degreeLT (min k n) and toPolynomial is injective; (6) the kernel of evalOnPointsRingHom is exactly the principal ideal spanned by the node polynomial; (7) two polynomials have the same evaluations iff their difference is a multiple of the node polynomial; (8) the degree bound min k n is sharp: when min k n > 0 some codeword has toPolynomial degree exactly min k n - 1. Frontier connection (Summit T5, Reed-Solomon proximity): interpolation is the reconstruction step every proximity/list-decoding argument over this code uses to pass from a received word or a candidate codeword back to a polynomial; this classifies that step completely at every degree, including the degenerate k >= n and empty-domain regimes, with the exact remainder, image, kernel and fibre descriptions.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib interpolate/toPolynomial reconstruction frontier: searched 527 credited research/submissions slugs (toPolynomial/reconstruction/node-polynomial/remainder: 0 hits; interpolat: only the Guruswami-Sudan multiplicity budget), the live bricks index (519 indexed; queries 'ArkLib interpolate toPolynomial Reed Solomon reconstruction' and 'Reed Solomon interpolation remainder node polynomial exact', symbols ReedSolomon.interpolate, ReedSolomon.toPolynomial, toPolynomial, ReedSolomon.evalOnPointsRingHom, evalOnPointsRingHom: 0 matches), all 2252 open+closed PR titles (max PR 2294) and GitHub PR search for toPolynomial, evalOnPointsRingHom and ReedSolomon.interpolate (0 hits each) on 2026-12-19. The nearest work is the open CompPoly interpolatePow order frontier (PR 2187, node recovery for a different pinned CompPoly function), the open ArkLib Berlekamp-Welch decoder specification (PR 2285, error-locator existence, no interpolate image/kernel), the open CompPoly encode fibre frontier (PR 2201, encoder fibres over a module that fails isolated verification) and the active ArkLib checkMatrix syndrome claim on this track (PR 2288, parity-check classification, a different structural family). None anchors to ArkLib interpolate/toPolynomial/evalOnPointsRingHom or states the remainder formula, the degreeLT min(k,n) image, the principal-ideal kernel, or the evaluation fibre classification.",
+  "prior_art": [
+    {
+      "reference": "open PR 2187 Summit T5: CompPoly interpolatePow exact order frontier - node recovery, injectivity and degree-<n image iff n <= orderOf omega",
+      "relationship": "CompPoly interpolatePow node recovery. This package classifies the pinned ArkLib interpolate/toPolynomial maps themselves: remainder mod node polynomial, exact images degreeLT n and degreeLT min(k,n), kernel and fibres."
+    },
+    {
+      "reference": "open PR 2285 Summit T5: exact specification frontier of the ArkLib Berlekamp-Welch decoder, some p iff degree<k and within e errors",
+      "relationship": "Berlekamp-Welch decoder existence specification. No interpolation map, remainder formula, image or kernel classification there; this is the reconstruction map underneath such decoders."
+    },
+    {
+      "reference": "open PR 2201 Summit T5: CompPoly Reed-Solomon encode exact fiber frontier: locator-multiple kernel, injective iff k<=n, surjective iff n<=k",
+      "relationship": "Encoder fibres over CompPoly ReedSolomon.encode. Here the fibres classified are those of ArkLib evaluation itself, difference a node-polynomial multiple, with the ring-hom kernel exactly the principal ideal."
+    },
+    {
+      "reference": "open PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, coset fibres q^min(k,n), check*gen^T=0",
+      "relationship": "Parity-check syndrome classification on the same pinned code, the active claim this reserve backs up. Reconstruction/interpolation is a different structural family: no checkMatrix, syndrome or coset statement here."
+    },
+    {
+      "reference": "merged PR 1966 Summit T5: exact Reed-Solomon radius certified by cyclic sliding-window tests is floor(nb/L)",
+      "relationship": "Cyclic sliding-window radius tests; also the recent merged precedent importing ArkLib.Data.CodingTheory.ReedSolomon through isolated verification. No interpolate or toPolynomial statement there."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned source of ReedSolomon.interpolate, toPolynomial, evalOnPoints and evalOnPointsRingHom; imported unchanged. ArkLib states evaluation-at-node and degree bounds but no remainder formula, exact image, kernel or fibre classification."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib interpolate/toPolynomial reconstruction frontier (remainder, image, kernel)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib Reed-Solomon codes (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines ReedSolomon.interpolate, toPolynomial, evalOnPoints, evalOnPointsRingHom and code; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-19 found no interpolate/toPolynomial reconstruction frontier."
+      }
+    ],
+    "discovery_basis": "Searched 527 credited research/submissions slugs (toPolynomial/reconstruction/node-polynomial/remainder: 0 hits), the live bricks index (519 indexed; two reconstruction queries and symbols ReedSolomon.interpolate/ReedSolomon.toPolynomial/toPolynomial/ReedSolomon.evalOnPointsRingHom/evalOnPointsRingHom: 0 matches), all 2252 open+closed PR titles (max PR 2294) and GitHub PR search (toPolynomial, evalOnPointsRingHom, ReedSolomon.interpolate: 0 hits each) on 2026-12-19, choosing a family different from the active checkMatrix syndrome claim and avoiding the CompPoly ReedSolomon module missing from the isolated verifier. Nearest neighbours (open PR 2187, 2285, 2201, 2288; merged PR 1966) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-rs-interpolate-reconstruction-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-rs-interpolate-reconstruction-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib interpolate/toPolynomial reconstruction frontier by credited/bricks/open+closed PR competition search, as a family different from the active checkMatrix syndrome claim and with no CompPoly ReedSolomon import; stated and proved the remainder-mod-node-polynomial formula, exact images degreeLT n and degreeLT min(k,n), injectivity of toPolynomial, the principal-ideal kernel of evalOnPointsRingHom, the evaluation fibre classification and sharpness of the degree bound in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 closable."
+  },
+  "limitations": "Reconstruction-map classification only: no list-decoding radius, proximity-gap or correlated-agreement bound is claimed, and no milestone statement is claimed. The sharpness component is conditional on min k n > 0, as stated; all other components hold with no hypotheses."
+}
