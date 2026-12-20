@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib linearMvExtension exact frontier: injective, range exactly multilinear, coefficient formula, surjective iff m = 0",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib binary-encoding API (imports [ArkLib.Data.MvPolynomial.LinearMvExtension, Mathlib.Tactic], ArkLib@08dd9464): LinearMvExtension.linearMvExtension, sending a univariate polynomial of degree below 2^m to the multilinear polynomial obtained by expanding each exponent into binary digits, with LinearMvExtension.powAlgHom and LinearMvExtension.bitsValue. ArkLinearMvExtExact.result proves, for every m and every nontrivial commutative semiring F, with 0 hypotheses: (1) linearMvExtension is injective; (2) its range is exactly the multilinear polynomials MvPolynomial.restrictDegree (Fin m) F 1; (3) the exact coefficient formula: the coefficient at an exponent vector s is the univariate coefficient at bitsValue s when every s i is at most 1, and 0 otherwise; (4) the kernel is trivial: linearMvExtension p = 0 iff p = 0; (5) linearMvExtension is surjective onto all m-variate polynomials iff m = 0, the obstruction for m at least 1 being X_0^2; (6) every m-variate polynomial has either a unique preimage or none; (7) every multilinear polynomial P has a preimage p with p = powAlgHom P, so powAlgHom is the exact inverse on the range; (8) the degree bound is sharp: for every m some rational polynomial of degree below 2^m attains degreeOf exactly 1 in every variable. Frontier connection (Summit T5, Reed-Solomon proximity): linearMvExtension is the pinned binary encoding of a Reed-Solomon message polynomial of degree below 2^m as a multilinear polynomial, the encoding underneath WHIR-style multilinear folding and multilinear correlated-agreement arguments on this track; this classifies it completely at every m, including the degenerate m = 0 regime where it is surjective and every m at least 1 where the range is exactly the multilinear subspace.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib linearMvExtension frontier: searched 603 credited research/submissions slugs (linearmvextension, powalghom, bitsvalue, bitexpo, restrictdegree: 0 hits), the live bricks index (601 indexed; symbols LinearMvExtension.linearMvExtension, LinearMvExtension.linearMvExtensionLMap, LinearMvExtension.powAlgHom, LinearMvExtension.bitsValue and queries 'ArkLib linearMvExtension binary exponent multilinear exact frontier' and 'ArkLib powAlgHom multilinear coefficient recovery exact': 0 matches), all 2589 open+closed PR titles (max PR 2634) and GitHub PR search for linearMvExtension, powAlgHom, bitsValue and bitExpo (0 hits each) on 2026-12-20. The nearest work is the credited multilinear MCA error frontier (PR 2230), the open multilinear folding support frontier (PR 2319), the credited ArkLib checkMatrix syndrome frontier (PR 2288), and the in-judging maximal agreement domain (PR 2615) and toPolynomialLT (PR 2632) frontiers. None anchors to LinearMvExtension.linearMvExtension or states its injectivity, exact multilinear range, coefficient formula, surjectivity iff m = 0, or sharpness. ArkLib itself proves only that each variable has degree at most 1 after expansion and that powAlgHom recovers the univariate polynomial; the exact range, coefficient formula, surjectivity dichotomy and sharpness are the new content.",
+  "prior_art": [
+    {
+      "reference": "merged PR 2230 Summit T5: multilinear MCA error exact frontier: vanishes iff t=0, radius<0 or code top, else >= 1-(1-1/|F|)^t (formal)",
+      "relationship": "Credited multilinear correlated-agreement error classification on this track. It classifies an error quantity, not the binary encoding map: no linearMvExtension injectivity, range, coefficient or surjectivity statement here."
+    },
+    {
+      "reference": "open PR 2319 T5 multilinear folding support frontier: exactly 2^(non-Boolean coords) nonzero weights, Boolean point selects one row",
+      "relationship": "Folding-weight support classification, a claim currently in judging. No linearMvExtension range or coefficient formula there."
+    },
+    {
+      "reference": "merged PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjective, coset fibres q^min(k,n), check*gen^T=0",
+      "relationship": "Parity-check syndrome classification of the pinned Reed-Solomon code, credited on this track. The binary multilinear encoding is a different structural family: no checkMatrix or syndrome statement here."
+    },
+    {
+      "reference": "open PR 2615 Summit T5: ArkLib Reed-Solomon maximal agreement domain exact frontier: agreement sets of codewords, floor min(deg,n) sharp",
+      "relationship": "Maximal agreement domains of a word, a claim currently in judging. No linearMvExtension statement there."
+    },
+    {
+      "reference": "open PR 2632 Summit T5: ArkLib Reed-Solomon toPolynomialLT exact frontier: injective section, range degree below min(deg,n), surjective iff deg at most n",
+      "relationship": "The codeword-to-message-polynomial map, a claim currently in judging. Here the classified object is the binary exponent expansion from degree-below-2^m univariate polynomials to multilinear polynomials; no toPolynomialLT, code or domain statement here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/LinearMvExtension.lean",
+      "relationship": "Pinned source of LinearMvExtension.linearMvExtension, powAlgHom and bitsValue; imported unchanged. ArkLib proves the per-variable degree bound at most 1 and that powAlgHom after expansion recovers the univariate polynomial, but no exact range, coefficient formula, injectivity, surjectivity dichotomy, kernel classification or sharpness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib linearMvExtension frontier (injective, range exactly multilinear, coefficient formula, surjective iff m = 0)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/LinearMvExtension.lean",
+        "title": "ArkLib binary encoding of univariate and multilinear polynomials (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines LinearMvExtension.linearMvExtension, powAlgHom and bitsValue; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-20 found no linearMvExtension frontier."
+      }
+    ],
+    "discovery_basis": "Searched 603 credited research/submissions slugs (0 linearmvextension/powalghom/bitsvalue/bitexpo/restrictdegree hits), the live bricks index (601 indexed; symbols LinearMvExtension.linearMvExtension/linearMvExtensionLMap/powAlgHom/bitsValue and both queries: 0 matches), all 2589 open+closed PR titles (max PR 2634) and GitHub PR search (linearMvExtension: 0; powAlgHom: 0; bitsValue: 0; bitExpo: 0) on 2026-12-20, choosing a family different from the in-judging maximal agreement domain and toPolynomialLT claims and from the interpolate and projected-code puncturing families, with no CompPoly import at all. Nearest neighbours (PR 2230, 2319, 2288, 2615, 2632) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-linearmvextension-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-linearmvextension-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib linearMvExtension frontier by credited/bricks/open+closed PR competition search, as a family different from the in-judging maximal agreement domain and toPolynomialLT claims and from the interpolate and projected-code puncturing families, with no CompPoly import; stated and proved injectivity, exact multilinear range, the coefficient formula, trivial kernel, surjectivity iff m = 0, the unique-or-no preimage dichotomy, the powAlgHom inverse on the range and rational sharpness in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 closable."
+  },
+  "limitations": "Binary-encoding map classification only: no list-decoding radius, proximity-gap error bound, correlated-agreement error bound or minimum-distance bound is claimed, and no milestone statement is claimed. The sharpness component is stated over the rationals, as stated; all other components hold over any nontrivial commutative semiring with no hypotheses."
+}
