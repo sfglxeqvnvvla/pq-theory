@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon toPolynomialLT exact frontier: injective section, range degree below min(deg,n), surjective iff deg at most n",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib Reed-Solomon code API (imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic], ArkLib@08dd9464): ReedSolomon.toPolynomialLT, the linear map sending a codeword to its message polynomial of degree below deg, with ReedSolomon.code and ReedSolomon.evalOnPoints. RsToPolyLTExact.result proves, for every finite index type, field, evaluation domain and degree deg, with 0 hypotheses (no deg at most n, no n positive): (1) evaluating the message polynomial on the domain recovers the codeword exactly; (2) toPolynomialLT is injective at every degree, including deg above n; (3) the message polynomials attained are exactly those of degree below min deg n, so the range is the full degree-below-min(deg,n) space and every such polynomial has a unique codeword preimage; (4) toPolynomialLT is surjective onto all polynomials of degree below deg iff deg is at most the domain size n, the obstruction above n being X^n; (5) the kernel is trivial: toPolynomialLT c = 0 iff c = 0; (6) every polynomial has either a unique codeword preimage or none; (7) every polynomial of degree below min deg n has a preimage codeword whose word is its evaluation on the domain; (8) the degree bound is sharp: for every deg and n some rational domain and codeword attain message natDegree exactly min deg n - 1. Frontier connection (Summit T5, Reed-Solomon proximity): toPolynomialLT is the pinned codeword-to-message recovery map underneath list-decoding and correlated-agreement arguments, which quantify over message polynomials of codewords; this classifies it completely at every degree, including the degenerate deg = 0 and deg above n regimes where surjectivity onto degree-below-deg fails but injectivity and the exact range persist.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib toPolynomialLT frontier: searched 602 credited research/submissions slugs (topolynomial: 0 hits), the live bricks index (596 indexed; symbols ReedSolomon.toPolynomialLT and ReedSolomon.toPolynomial and query 'ArkLib Reed Solomon toPolynomialLT codeword message polynomial exact frontier': 0 matches), all 2570 open+closed PR titles (max PR 2615) and GitHub PR search for toPolynomialLT and toPolynomial (0 hits each) on 2026-12-20. The nearest work is the credited ArkLib checkMatrix syndrome frontier (PR 2288), the ArkLib interpolate reconstruction frontier (PR 2430, proof-invalid on canonical size), the open ArkLib projected-code puncturing frontier (PR 2444), the open maximal agreement domain frontier (PR 2615) and the closed genMatrix transpose frontier (PR 2351). None anchors to ReedSolomon.toPolynomialLT or states its injectivity at every degree, exact range degree below min deg n, surjectivity iff deg at most n, trivial kernel or sharpness. ArkLib itself proves only the degree bound and evaluation identity for toPolynomial; the exact range, surjectivity dichotomy and sharpness are the new content.",
+  "prior_art": [
+    {
+      "reference": "merged PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjective, coset fibres",
+      "relationship": "Parity-check syndrome classification on the same pinned code, credited on this track. The codeword-to-message map is a different structural family: no checkMatrix or syndrome statement here."
+    },
+    {
+      "reference": "closed PR 2430 Summit T5: ArkLib Reed-Solomon interpolate reconstruction exact frontier: remainder mod node polynomial, image degreeLT min(k,n), kernel span node",
+      "relationship": "The interpolate map on all received words, terminal proof-invalid on canonical size and never credited. toPolynomialLT acts only on codewords: it is injective with trivial kernel at every degree, where interpolate on all words has the node-polynomial kernel; no remainder or node-polynomial statement here."
+    },
+    {
+      "reference": "open PR 2444 Summit T5: ArkLib Reed-Solomon projected-code puncturing exact frontier: projection is RS on subdomain, injective iff min(deg,n) at most |T|",
+      "relationship": "Puncturing/projection of the code to a coordinate set, a claim currently in judging. Here the classified object is the message-polynomial map on the full code; no projection or puncturing statement here."
+    },
+    {
+      "reference": "open PR 2615 Summit T5: ArkLib Reed-Solomon maximal agreement domain exact frontier: agreement sets of codewords, floor min(deg,n) sharp",
+      "relationship": "Maximal agreement domains of a word, a claim currently in judging. No toPolynomialLT injectivity, range or surjectivity statement there."
+    },
+    {
+      "reference": "closed PR 2351 Summit T5 exact Reed-Solomon genMatrix frontier: transpose encoding injective iff deg at most domain, kernel iff vanishing product divides message",
+      "relationship": "Generator-matrix transpose encoding of messages, closed unmerged. toPolynomialLT is the opposite direction, codeword to message polynomial, injective at every degree rather than iff deg at most n; no genMatrix statement here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned source of ReedSolomon.toPolynomialLT, toPolynomial, code and evalOnPoints; imported unchanged. ArkLib proves the degree bound below min deg n and the evaluation identity, but no exact range, injectivity, surjectivity dichotomy, kernel classification or sharpness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib toPolynomialLT frontier (injective section, range degree below min(deg,n), surjective iff deg at most n)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib Reed-Solomon codes (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines ReedSolomon.toPolynomialLT, toPolynomial, code and evalOnPoints; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-20 found no toPolynomialLT frontier."
+      }
+    ],
+    "discovery_basis": "Searched 602 credited research/submissions slugs (0 topolynomial hits), the live bricks index (596 indexed; symbols ReedSolomon.toPolynomialLT/ReedSolomon.toPolynomial and the toPolynomialLT query: 0 matches), all 2570 open+closed PR titles (max PR 2615) and GitHub PR search (toPolynomialLT: 0; toPolynomial: 0) on 2026-12-20, choosing a family different from the credited checkMatrix syndrome result, the proof-invalid interpolate reconstruction claim, the in-judging projected-code puncturing and maximal agreement domain claims, and with no CompPoly ReedSolomon import. Nearest neighbours (PR 2288, 2430, 2444, 2615, 2351) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-rs-topolynomiallt-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-rs-topolynomiallt-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib toPolynomialLT frontier by credited/bricks/open+closed PR competition search, as a family different from the credited checkMatrix syndrome result, the proof-invalid interpolate reconstruction claim and the in-judging projected-code puncturing and maximal agreement domain claims, with no CompPoly ReedSolomon import; stated and proved the recovery identity, injectivity at every degree, exact range degree below min deg n, surjectivity iff deg at most n, trivial kernel and rational sharpness witness in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 closable."
+  },
+  "limitations": "Message-polynomial map classification only: no list-decoding radius, proximity-gap error bound, correlated-agreement error bound or minimum-distance bound is claimed, and no milestone statement is claimed. The sharpness component is stated over the rationals, as stated; all other components hold over any field with no hypotheses."
+}
