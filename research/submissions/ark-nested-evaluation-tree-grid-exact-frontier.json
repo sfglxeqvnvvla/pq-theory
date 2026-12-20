@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib nested evaluation tree grid exact frontier: degree cap iff below arity, sharp witness, unique interpolation",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib nested evaluation tree API (imports [ArkLib.Data.MvPolynomial.NestedEvaluationTree, Mathlib.Algebra.MvPolynomial.NoZeroDivisors, Mathlib.Tactic], ArkLib@08dd9464): NestedEvaluationTree.grid, the path-independent complete evaluation tree whose level i carries k i distinct labels, with NestedEvaluationTree.Vanishes and NestedEvaluationTree.numLeaves. ArkNestedGridExact.result proves, for every field F, every n, every arity function k and every per-level injective label family, with no further hypotheses: (1) a componentwise degree cap d is a zero-test cap for the grid, meaning every polynomial of individual degree at most d vanishing at every leaf is zero, iff d i < k i for every i; (2) sharpness at every coordinate i0: some nonzero polynomial vanishes at every leaf, has degreeOf exactly k i0 in variable i0 and degreeOf 0 in every other variable; (3) two polynomials of individual degree below k agreeing on every leaf are equal, and conversely; (4) when every k i is positive, every leaf-value table has a unique interpolant of individual degree below k; (5) numLeaves of the grid is the product of the arities and is 0 iff some arity is 0. Frontier connection (Summit T5, Reed-Solomon proximity): the nested evaluation tree is the pinned transcript-tree shape of consecutive verifier challenge rounds underneath ArkLib folding and multilinear correlated-agreement arguments on this track, where each level arity is the number of distinct challenges certifying one variable; this classifies exactly which individual-degree caps such a tree certifies, including the degenerate zero-arity regime, with matching sharpness and unique interpolation.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib NestedEvaluationTree grid frontier: searched 646 credited research/submissions slugs (nestedevaluation, nested-evaluation, evaluation tree, numleaves, zero test, transcript tree: 0 hits), the live bricks index (643 indexed; symbols NestedEvaluationTree.grid, NestedEvaluationTree.Vanishes, NestedEvaluationTree.numLeaves, NestedEvaluationTree.eq_zero_of_vanishes_comp, NestedEvaluationTree.IsDistinct and both frontier queries: 0 matches), all 2775 open+closed PR titles (max PR 2823) and GitHub PR search for NestedEvaluationTree, numLeaves and eq_zero_of_vanishes (0 hits each) on 2026-12-20. The nearest work is the credited total-degree grid zero budget (PR 497), the closed multilinear vertex-query frontier (PR 2301), the open multilinear folding support frontier (PR 2319), the credited multilinear MCA error frontier (PR 2230), and the in-judging linearMvExtension (PR 2813) and toPolynomialLT (PR 2632) frontiers. None anchors to NestedEvaluationTree.grid or states its degree-cap classification, per-coordinate sharpness, unique interpolation or leaf count dichotomy. ArkLib itself proves the one-way zero test below the arities and the leaf product formula; the cap iff, sharp witnesses, agreement classification and interpolation existence and uniqueness are the new content.",
+  "prior_art": [
+    {
+      "reference": "merged PR 497 Summit T5 total-degree grid zero budget: min(nm,d max(n,m)) zeros on A x B, exact in both orientations, phase at d=min(n,m)",
+      "relationship": "Credited two-variable total-degree zero count on a Cartesian grid. It bounds zeros by total degree, not individual degree against per-level arities: no NestedEvaluationTree anchor, no degree-cap iff, no sharp per-coordinate witness and no interpolation classification here."
+    },
+    {
+      "reference": "closed PR 2301 Summit T5 multilinear vertex-query frontier: hypercube values determine the table, every vertex necessary",
+      "relationship": "Boolean hypercube determination for multilinear polynomials, the arity-2 special shape in different language. No general arity function, no cap classification across all caps, no zero-arity regime and no NestedEvaluationTree statement there."
+    },
+    {
+      "reference": "open PR 2319 T5 multilinear folding support frontier: exactly 2^(non-Boolean coords) nonzero weights, Boolean point selects one row",
+      "relationship": "Folding-weight support classification, a claim currently in judging. No evaluation-tree degree cap, sharpness witness or interpolation statement there."
+    },
+    {
+      "reference": "merged PR 2230 Summit T5: multilinear MCA error exact frontier: vanishes iff t=0, radius<0 or code top, else >= 1-(1-1/|F|)^t (formal)",
+      "relationship": "Credited multilinear correlated-agreement error classification on this track. It classifies an error quantity, not the transcript-tree zero test: no grid cap, witness or interpolant statement here."
+    },
+    {
+      "reference": "open PR 2813 Summit T5: ArkLib linearMvExtension exact frontier: injective, range exactly multilinear, coefficient formula, surjective iff m = 0",
+      "relationship": "The binary exponent expansion from degree-below-2^m univariate polynomials to multilinear polynomials, a claim currently in judging. Here the classified object is the nested evaluation tree grid and its individual-degree caps; no linearMvExtension statement here."
+    },
+    {
+      "reference": "open PR 2632 Summit T5: ArkLib Reed-Solomon toPolynomialLT exact frontier: injective section, range degree below min(deg,n), surjective iff deg at most n",
+      "relationship": "The codeword-to-message-polynomial map, a claim currently in judging. No evaluation tree, vanishing or interpolation statement there."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean",
+      "relationship": "Pinned source of NestedEvaluationTree.grid, Vanishes, numLeaves and the one-way zero test eq_zero_of_vanishes_comp; imported unchanged. ArkLib proves vanishing below the arities forces zero and the leaf product formula, but no cap iff classification, no sharpness witness, no agreement iff and no interpolation existence or uniqueness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib nested evaluation tree grid frontier (degree cap iff below arity, sharp witness, unique interpolation)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/NestedEvaluationTree.lean",
+        "title": "ArkLib nested evaluation trees and their polynomial zero test (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines NestedEvaluationTree.grid, Vanishes, numLeaves and the zero test; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-20 found no NestedEvaluationTree frontier."
+      }
+    ],
+    "discovery_basis": "Searched 646 credited research/submissions slugs (0 nestedevaluation/nested-evaluation/evaluation tree/numleaves/zero test/transcript tree hits), the live bricks index (643 indexed; symbols NestedEvaluationTree.grid/Vanishes/numLeaves/eq_zero_of_vanishes_comp/IsDistinct and both queries: 0 matches), all 2775 open+closed PR titles (max PR 2823) and GitHub PR search (NestedEvaluationTree: 0; numLeaves: 0; eq_zero_of_vanishes: 0) on 2026-12-20, choosing a family different from the in-judging linearMvExtension and toPolynomialLT claims and from the rejected maximal-agreement-domain, interpolate and projected-code puncturing families, with no CompPoly import at all. Nearest neighbours (PR 497, 2301, 2319, 2230, 2813, 2632) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-nested-evaluation-tree-grid-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-nested-evaluation-tree-grid-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib nested evaluation tree grid frontier by credited/bricks/open+closed PR competition search, as a family different from the in-judging linearMvExtension and toPolynomialLT claims and from the rejected maximal-agreement-domain, interpolate and projected-code puncturing families, with no CompPoly import; stated and proved the degree-cap iff classification, per-coordinate sharpness witnesses, leaf agreement classification, unique interpolation, leaf-count dichotomy in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 5 closable."
+  },
+  "limitations": "Grid (path-independent label) case of the nested evaluation tree only: no path-dependent label classification, no list-decoding radius, proximity-gap error bound or correlated-agreement error bound is claimed, and no milestone statement is claimed. Interpolation is stated when every arity is positive, as stated; the cap classification, sharpness and leaf dichotomy cover zero arities as stated."
+}
