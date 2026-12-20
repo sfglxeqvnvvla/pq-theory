@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib binary word encoding exact frontier: unique representation iff below 2^B, digit extraction, sharp extremal",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib binary word encoding (imports [ArkLib.Data.Nat.BitSum, ArkLib.Data.Fin.Lift, Mathlib.Tactic], ArkLib@08dd9464): the encoding of a bit word b : Fin B -> Nat with every digit at most 1 as the sum over k of 2^k * b k, with Nat.sum_pow_two_mul_lt, Nat.eq_of_sum_pow_two_mul_eq and the zero-extension Fin.liftF. ArkBitSumExact.result proves, for every B with no further hypotheses: (1) a number x has a unique bit word encoding it iff x < 2^B; (2) digit extraction at every position i, including past the end: the encoding divided by 2^i mod 2 equals Fin.liftF b i; (3) extremal classification: the encoding equals 2^B - 1 iff every digit is 1, and equals 0 iff every digit is 0; (4) one-bit extension dichotomy: a word of length B+1 encodes below 2^B iff its last digit is 0, and at least 2^B iff its last digit is 1; (5) weight frontier: the Hamming weight is at most B, equals B iff every digit is 1 and equals 0 iff every digit is 0. Frontier connection (Summit T5, Reed-Solomon proximity): binary challenge words index the folding and multilinear challenge rounds underneath ArkLib correlated-agreement arguments on this track, where a B-bit challenge must range over exactly the numbers below 2^B with recoverable digits; this classifies that range exactly, including the degenerate zero-length word, with matching extremal and extension dichotomies.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib Nat.BitSum binary word frontier: searched 655 credited research/submissions slugs (bitsum, bit-sum, binary-encoding, bit-encoding, pow-two, binary-word, unique-representation, digit-extraction, challenge-word, sum-pow-two: 0 hits), the live bricks index (644 indexed; symbols Nat.sum_pow_two_mul_lt, Nat.eq_of_sum_pow_two_mul_eq and both frontier queries: 0 matches), all 2789 open+closed PR titles (max PR 2837; bitsum, binary encoding, digit extraction, challenge word: 0 hits; the only hamming-weight titles are Reed-Solomon generalized-weight results) and GitHub PR search for sum_pow_two_mul, BitSum and eq_of_sum_pow_two (0 hits each) on 2026-12-20. The nearest work is the in-judging linearMvExtension frontier (PR 2813), the in-judging nested evaluation tree grid frontier (PR 2836), the credited multilinear MCA error frontier (PR 2230). None anchors to Nat.BitSum or states representability, digit extraction, extremal or extension classification of the binary word encoding. ArkLib itself proves the one-way bound below 2^B and injectivity on bit words; representability of every number below 2^B, uniqueness as an iff, digit extraction past the end via Fin.liftF, the extremal and weight classifications and the extension dichotomy are the new content.",
+  "prior_art": [
+    {
+      "reference": "open PR 2813 Summit T5: ArkLib linearMvExtension exact frontier: injective, range exactly multilinear, coefficient formula, surjective iff m = 0",
+      "relationship": "The binary exponent expansion from degree-below-2^m univariate polynomials to multilinear polynomials, a claim currently in judging. Here the classified object is the Nat.BitSum binary word encoding of numbers; no linearMvExtension or polynomial statement here."
+    },
+    {
+      "reference": "open PR 2836 Summit T5: ArkLib nested evaluation tree grid exact frontier: degree cap iff below arity, sharp witness, unique interpolation",
+      "relationship": "The nested evaluation tree grid zero test, a claim currently in judging. No binary word encoding, representability or digit extraction statement there."
+    },
+    {
+      "reference": "merged PR 2230 Summit T5: multilinear MCA error exact frontier: vanishes iff t=0, radius<0 or code top, else >= 1-(1-1/|F|)^t (formal)",
+      "relationship": "Credited multilinear correlated-agreement error classification. It classifies an error quantity over a field, not the binary challenge word range: no Nat.BitSum anchor or representability statement here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Nat/BitSum.lean",
+      "relationship": "Pinned source of Nat.sum_pow_two_mul_lt and Nat.eq_of_sum_pow_two_mul_eq; imported unchanged. ArkLib proves the encoding is below 2^B and injective on bit words, but no representability of every number below 2^B, no digit extraction, no extremal or weight classification and no extension dichotomy."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Fin/Lift.lean",
+      "relationship": "Pinned source of Fin.liftF, the zero-extension of a Fin-indexed word to all natural positions, used in the digit extraction component; imported unchanged."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib binary word encoding frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Nat/BitSum.lean",
+        "title": "ArkLib sums of powers of two weighted by bits (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the binary word encoding sum and proves its bound and injectivity; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-20 found no Nat.BitSum frontier."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Fin/Lift.lean",
+        "title": "ArkLib lifting of Fin-indexed vectors (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines Fin.liftF zero-extension used for digit extraction past the end; imported unchanged.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof."
+      }
+    ],
+    "discovery_basis": "Searched 655 credited research/submissions slugs (0 bitsum/bit-sum/binary-encoding/bit-encoding/pow-two/binary-word/unique-representation/digit-extraction/challenge-word hits), the live bricks index (644 indexed; symbols Nat.sum_pow_two_mul_lt/Nat.eq_of_sum_pow_two_mul_eq and both queries: 0 matches), all 2789 open+closed PR titles (max PR 2837) and GitHub PR search (sum_pow_two_mul: 0; BitSum: 0; eq_of_sum_pow_two: 0) on 2026-12-20, choosing a light-module family different from the in-judging linearMvExtension and nested-evaluation-tree-grid claims and from the rejected maximal-agreement-domain, interpolate, projected-code puncturing and toPolynomialLT families, with no ReedSolomon or CompPoly import at all. Nearest neighbours (PR 2813, 2836, 2230) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-bitsum-binary-word-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-bitsum-binary-word-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib binary word encoding frontier by credited/bricks/open+closed PR competition search, as a light-module family different from the in-judging linearMvExtension and nested-evaluation-tree-grid claims and from the rejected maximal-agreement-domain, interpolate, projected-code puncturing and toPolynomialLT families, with no ReedSolomon or CompPoly import; stated and proved unique representability iff below 2^B, digit extraction via Fin.liftF at every position, extremal and weight classifications and the one-bit extension dichotomy in Lean 4.36.0 anchored to pinned ArkLib declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 5 closable."
+  },
+  "limitations": "The binary word encoding itself only: no Reed-Solomon list-decoding radius, proximity-gap error bound, correlated-agreement error bound or milestone statement is claimed. The frontier connection is the exact range and digit recoverability of binary challenge words underneath folding and multilinear challenge rounds, as stated."
+}
