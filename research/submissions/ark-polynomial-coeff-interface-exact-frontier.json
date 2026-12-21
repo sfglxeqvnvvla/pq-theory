@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib polynomial coefficient interface exact frontier: unique word iff degree below bound, support and top-coefficient sharp",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib polynomial coefficient interface (imports [ArkLib.Data.Polynomial.Interface, Mathlib.Tactic], ArkLib@08dd9464): for every field F with decidable equality and every degree bound deg, with no further hypotheses, ArkCoeffInterfaceExact.result proves: (1) polynomialOfCoeffs is injective and its image is exactly Polynomial.degreeLT F deg, every message there having a unique coefficient word; (2) truncation reconstruction polynomialOfCoeffs (coeffsOfPolynomial p) = p holds iff p.degree < deg; (3) the support size is exactly the nonzero coefficient count, and saturation support size = deg holds iff every coefficient is nonzero; (4) for words of length n+1 the degree equals n iff the top coefficient is nonzero, and is below n iff it vanishes. Frontier connection (Summit T5, Reed-Solomon proximity): degree-below-deg polynomials are the Reed-Solomon message space, and this classifies its coefficient-word encoding exactly: uniqueness, the sharp reconstruction threshold at the degree bound, exact support weight, and the top-coefficient degree dichotomy used by folding and proximity arguments, including the degenerate deg = 0 case.",
+  "novelty": "No credited submission, no bricks-index entry and no open or merged PR states the ArkLib coefficient interface frontier: searched 700 credited research/submissions slugs (polynomialOfCoeffs, coeffsOfPolynomial, coefficient interface, degreeLT: 0 hits), the live bricks index (695 indexed; symbol coeffsOfPolynomial and the frontier query: 0 matches; symbol polynomialOfCoeffs matches only merged PR 2689, a cube-root fibre spectrum using it as a tool), all 2993 open+closed PR titles (max PR 3041; no coefficient interface title) and GitHub PR search for polynomialOfCoeffs and coeffsOfPolynomial (0 hits each) on 2026-12-21. Nearest work: in-judging binary word encoding (PR 3010), Vandermonde rank-kernel (PR 3039), open coefficient-row truncation (PR 3020) and merged cube-root fibre spectrum (PR 2689). None anchors to polynomialOfCoeffs/coeffsOfPolynomial or classifies the message-space encoding. ArkLib proves one-sided facts (degree below bound, left inverse, support formula); the image-equals-degreeLT unique-word classification, reconstruction iff, support saturation iff, top-coefficient degree dichotomy are new.",
+  "prior_art": [
+    {
+      "reference": "open PR 3010 Summit T5: ArkLib binary word encoding exact frontier: unique representation iff below 2^B, digit extraction, sharp extremal",
+      "relationship": "The Nat.BitSum binary challenge word encoding, a claim currently in judging. Here the classified object is the polynomial coefficient word encoding of the degree-below message space over a field; no binary encoding statement here."
+    },
+    {
+      "reference": "open PR 3039 Summit T5: ArkLib Vandermonde rank-kernel exact frontier: injective iff n<=m, surjective iff m<=n, kernel dimension exact",
+      "relationship": "The rectangular Vandermonde evaluation matrix, a claim currently in judging. It classifies evaluation of coefficient words at points; here the encoding map itself, its image, truncation reconstruction and support weight, with no evaluation matrix statement."
+    },
+    {
+      "reference": "open PR 3020 Summit T5: exact coefficient-row truncation frontier - width keeps Y-support below width, reconstruction iff support bound (formal)",
+      "relationship": "Coefficient-row truncation for bivariate rows by Y-support width. Here univariate ArkLib polynomialOfCoeffs/coeffsOfPolynomial, reconstruction iff degree below the bound, unique word in degreeLT; no bivariate row or Y-support statement here."
+    },
+    {
+      "reference": "merged PR 2689 Cube root fibre ArkLib RS exact spectrum",
+      "relationship": "The only bricks-index hit for the symbol polynomialOfCoeffs, used there as a tool inside a cube-root fibre spectrum. It does not state injectivity, image, reconstruction, support or top-coefficient classification of the interface."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/Interface.lean",
+      "relationship": "Pinned source of polynomialOfCoeffs and coeffsOfPolynomial; imported unchanged. ArkLib proves degree below the bound, the left inverse and the support formula, but no image-equals-degreeLT unique-word classification, no reconstruction iff, no support saturation iff and no top-coefficient degree dichotomy."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact ArkLib polynomial coefficient interface frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/Interface.lean",
+        "title": "ArkLib polynomial coefficient interfaces (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines polynomialOfCoeffs and coeffsOfPolynomial; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-21 found no coefficient interface frontier."
+      }
+    ],
+    "discovery_basis": "Searched 700 credited research/submissions slugs (polynomialOfCoeffs/coeffsOfPolynomial/coefficient interface/degreeLT 0 hits), the live bricks index (695 indexed; coeffsOfPolynomial and frontier query 0 matches, polynomialOfCoeffs only merged PR 2689 cube-root fibre), all 2993 open+closed PR titles (max PR 3041, no coefficient interface title) and GitHub PR search (polynomialOfCoeffs: 0; coeffsOfPolynomial: 0) on 2026-12-21, choosing a light-module family different from the in-judging binary word encoding (PR 3010) and Vandermonde rank-kernel (PR 3039) claims, the merit-rejected nested evaluation tree grid (PR 2836), and the rejected maximal-agreement-domain, interpolate, projected-code puncturing, toPolynomialLT and linearMvExtension families, with no ReedSolomon or CompPoly import in the bundle source. Nearest neighbours (PR 3010, 3039, 3020, 2689) are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-polynomial-coeff-interface-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-polynomial-coeff-interface-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib polynomial coefficient interface frontier by credited/bricks/open+closed PR competition search, as a light-module family different from the in-judging binary word encoding and Vandermonde rank-kernel claims and from the rejected nested evaluation tree grid, maximal-agreement-domain, interpolate, projected-code puncturing, toPolynomialLT and linearMvExtension families, with no ReedSolomon or CompPoly import in the bundle source; stated and proved injectivity with image exactly degreeLT and unique coefficient words, truncation reconstruction iff degree below the bound, exact support count with saturation iff and top-coefficient degree dichotomy in Lean 4.36.0 anchored to the pinned ArkLib interface declarations, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, and per-component decide/simp/aesop/norm_num triviality self-check 0 of 4 closable."
+  },
+  "limitations": "The coefficient interface itself only: no Reed-Solomon list-decoding radius, proximity-gap error bound, correlated-agreement error bound or milestone statement is claimed. The frontier connection is the exact encoding classification of the degree-below message space, as stated."
+}
