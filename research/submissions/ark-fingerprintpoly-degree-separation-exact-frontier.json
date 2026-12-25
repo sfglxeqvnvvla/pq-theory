@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib fingerprintPoly exact frontier: degree one iff nonzero, challenge separation iff, factor root iff",
+  "claim": "Lean 4.36 formalization over the pinned ArkLib linear fingerprint (imports [ArkLib.Data.MvPolynomial.Fingerprint, Mathlib.Tactic], ArkLib@08dd9464): for every nontrivial commutative ring R, every length m and every tuples t and u of length m, with no further hypotheses, ArkFingerprintExact.result proves: (1) exact degree: the total degree of fingerprintPoly t equals 1 iff t is nonzero, so the degree-one Schwartz-Zippel budget of a nonzero tuple fingerprint is attained and cannot be lowered, while the zero tuple is the unique degree drop; (2) challenge separation: fingerprintPoly t and fingerprintPoly u agree at every challenge alpha iff t = u, so distinct tuples are separated by some challenge and no challenge separates equal tuples; (3) factor root classification: for every challenge alpha and every beta, the fingerprint factor fingerprintFactorPoly t vanishes at (beta, alpha) iff beta equals the fingerprint value sum_i alpha_i * t_i, so the root locus of the factor is exactly the graph of the fingerprint. Frontier connection (Summit T5, Reed-Solomon proximity and correlated agreement): random linear combinations and fingerprint challenges batch tuple equality into one field element, and ArkLib models the batching polynomial as fingerprintPoly; this proves its soundness budget is exact in all three senses a proximity argument needs: the degree is exactly one for every nonzero difference tuple, separation holds exactly for distinct tuples, and the associated factor vanishes exactly on the fingerprint graph.",
+  "novelty": "No credited submission, no bricks-index entry and no open, merged or closed PR states the fingerprintPoly degree/separation frontier: searched 899 credited research/submissions slugs (fingerprintpoly: 0), the live bricks index (893 indexed; symbols MvPolynomial.fingerprintPoly and MvPolynomial.fingerprintFactorPoly: 0 matches), all 3741 open+closed PR titles (max PR 3791; fingerprintPoly titles: 0) and GitHub PR search for fingerprintPoly and fingerprintFactorPoly (0 hits each) on 2026-12-26. Nearest work: in-judging restrictJointDegree budget (PR 3791) and mapExponents relabelling (PR 3783), merit-rejected evalExcept coordinate line (PR 3618) and hypercubeSum (PR 3614), credited Vandermonde rank-kernel (PR 3039) and checkMatrix syndrome (PR 2288), closed grand-product soundness bounds (PR 3146, 2824) and closed Reed-Solomon collusion tracing (PR 1210). None anchors to MvPolynomial.fingerprintPoly. ArkLib proves only total degree at most one, coefficient readout and injectivity; the degree-one iff, the all-challenges separation iff and the factor root iff are new.",
+  "prior_art": [
+    {
+      "reference": "open PR 3791 Summit T5: ArkLib restrictJointDegree exact frontier: strict chain iff, least product budget, equality iff",
+      "relationship": "Joint-degree budget submodule chain and product, a claim currently in judging. Here no budget submodule: the classified objects are the linear fingerprint polynomial and its factor, their exact degree, challenge separation and root locus."
+    },
+    {
+      "reference": "open PR 3783 Summit T5: ArkLib mapExponents exact frontier: injective iff, surjective iff, fibre coefficient aggregation",
+      "relationship": "Exponent relabelling by an additive map, a claim currently in judging. Here no relabelling: a tuple is batched by a random linear fingerprint and separated by challenges."
+    },
+    {
+      "reference": "closed PR 3618 Summit T5: ArkLib evalExcept coordinate-line exact frontier: root bound sharp, vanishing threshold, minimal lift",
+      "relationship": "Restriction to a coordinate line and its roots, merit-rejected. Here no restriction or coordinate line: roots are of the fingerprint factor over all challenges, classified exactly as the fingerprint graph."
+    },
+    {
+      "reference": "closed PR 3146 Sharper grand-product soundness bound: the weight-fibre refinement; closed PR 2824 grand-product Schwartz-Zippel count",
+      "relationship": "Grand-product permutation-check soundness counting over a finite field. Here no grand product, permutation or finite-field count: the exact degree-one iff and separation iff of the linear fingerprint over every nontrivial commutative ring."
+    },
+    {
+      "reference": "closed PR 1210 Summit T5: exact collusion-tracing frontier for Reed-Solomon fingerprinting",
+      "relationship": "Collusion tracing for Reed-Solomon fingerprinting codes. Here no code or tracing: ArkLib's fingerprintPoly tuple batching polynomial itself."
+    },
+    {
+      "reference": "merged PR 3039 Summit T5: ArkLib Vandermonde rank-kernel exact frontier: injective iff n<=m, surjective iff m<=n, kernel dimension exact",
+      "relationship": "The credited rectangular Vandermonde evaluation matrix classification. Here no evaluation matrix, rank or kernel: one linear fingerprint polynomial, its degree and its challenges."
+    },
+    {
+      "reference": "merged PR 2288 Summit T5: ArkLib Reed-Solomon checkMatrix syndrome exact frontier: code iff syndrome zero, surjective, coset fibres, check*gen^T=0",
+      "relationship": "The credited Reed-Solomon parity-check syndrome classification. Here no code, syndrome or check matrix; the bundle imports no ReedSolomon module."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/Fingerprint.lean",
+      "relationship": "Pinned source of MvPolynomial.fingerprintPoly, fingerprintFactorPoly, coeff_fingerprintPoly and totalDegree_fingerprintPoly; imported unchanged. ArkLib proves degree at most one and injectivity only, but no degree-one iff, all-challenges separation iff or factor root iff."
+    }
+  ],
+  "research_direction": "Summit T5 linear fingerprint challenge: exact ArkLib fingerprintPoly degree/separation frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/MvPolynomial/Fingerprint.lean",
+        "title": "ArkLib linear fingerprints of tuples (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines MvPolynomial.fingerprintPoly and fingerprintFactorPoly and proves coefficient, evaluation, injectivity and degree-at-most-one lemmas; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-26 found no fingerprintPoly frontier."
+      }
+    ],
+    "discovery_basis": "Searched 899 credited research/submissions slugs (fingerprintpoly 0), the live bricks index (893 indexed; MvPolynomial.fingerprintPoly symbol 0 matches), all 3741 open+closed PR titles (max PR 3791; fingerprintPoly titles 0) and GitHub PR search (fingerprintPoly: 0, fingerprintFactorPoly: 0, fingerprint separation: 0) on 2026-12-26, choosing a family different from the in-judging restrictJointDegree claim (PR 3791) and mapExponents claim (PR 3783), the merit-rejected evalExcept (PR 3618) and hypercubeSum (PR 3614) and the credited Vandermonde (PR 3039) and checkMatrix (PR 2288) families, with no ReedSolomon import in the bundle; grand-product soundness (closed PR 3146, 2824) and collusion tracing (closed PR 1210) are the nearest fingerprint neighbours and are distinguished in prior_art. Search limits: PR bodies were searched by symbol through GitHub search, so a body avoiding the symbol could in principle overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-fingerprintpoly-degree-separation-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-fingerprintpoly-degree-separation-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the ArkLib fingerprintPoly linear-fingerprint frontier by credited/bricks/open+closed PR competition search, as a family different from the in-judging restrictJointDegree and mapExponents claims, the merit-rejected evalExcept and hypercubeSum and the credited Vandermonde and checkmatrix families, with no ReedSolomon import in the bundle; stated and proved the degree-one iff nonzero, the all-challenges separation iff and the fingerprint-factor root iff in Lean 4.36.0 anchored to the pinned ArkLib MvPolynomial.fingerprintPoly declaration, verified locally with lean --trust=0 exit 0 under a simulated verifier B_ namespace wrapping, axioms propext/Classical.choice/Quot.sound only, with measured canonical pp.all size and per-component decide/simp/aesop/norm_num triviality self-check recorded in the gates."
+  },
+  "limitations": "The linear fingerprint polynomial and its factor only: no finite-field Schwartz-Zippel probability, Reed-Solomon proximity-gap error bound, correlated-agreement error bound, grand-product soundness count or milestone statement is claimed. The frontier connection is the exact degree, separation and factor-root classification of the batching polynomial used by fingerprint challenges, as stated."
+}
