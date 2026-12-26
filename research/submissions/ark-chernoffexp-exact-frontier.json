@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: ArkLib chernoffExp exact frontier: zero iff, homogeneity, sharp sandwich equality iff",
+  "claim": "Lean 4.36 formalization over pinned ArkLib finite Chernoff exponent (imports [ArkLib.Data.Probability.FiniteChernoff, Mathlib.Tactic], ArkLib@08dd9464): ChernoffExpExact.result proves: (1) for a>0 and t>=0, chernoffExp t a >= 0, equals 0 iff t=a, and is positive iff t differs from a; (2) exact homogeneity chernoffExp (c*t) (c*a) = c * chernoffExp t a with boundary values chernoffExp 0 a = a and chernoffExp t 0 = 0; (3) the sharp sandwich (sqrt t - sqrt a)^2 <= chernoffExp t a <= (t-a)^2/a with equality on either side iff t=0 or t=a; (4) the pinned product-law two-tail bound at the elementary rate exp(-|T| (sqrt t - sqrt a)^2). Frontier connection (Summit T1 concentration): the Chernoff exponent is the rate function duplex-sponge and QROM concentration bounds consume; this classifies exactly when it vanishes, how it scales, and that both elementary rate bounds are sharp with classified equality cases.",
+  "novelty": "No credited submission, bricks entry or open/merged/closed PR states the chernoffExp exact frontier: searched 956 credited slugs, 3901 open+closed PR titles (chernoff/klfun/hellinger: 0), bricks index 947 (chernoffExp symbol and query: 0) and GitHub full-text chernoffExp/FiniteChernoff/klFun/Hellinger (0 hits) on 2026-12-26. Generic chernoff appears only in closed Lemma C PR 2147/2143 bodies without chernoffExp. Nearest: in-judging PR 3939 fingerprintPoly, merit-rejected PR 3791 jointDegree and 3783 mapExponents, credited PR 3039 Vandermonde and 2288 checkMatrix. None anchors to ArkLib.Data.Probability.FiniteChernoff. ArkLib proves positivity and tail bounds; the zero iff, homogeneity and sharp sandwich equality classification are new.",
+  "prior_art": [
+    {
+      "reference": "closed PR 2147 and PR 2143 Lemma C chernoff concentration bodies",
+      "relationship": "Generic Chernoff concentration lemmas not mentioning chernoffExp. Here the pinned chernoffExp rate function itself: zero iff, homogeneity, sharp sandwich."
+    },
+    {
+      "reference": "open PR 3939 Summit T5: ArkLib fingerprintPoly exact frontier",
+      "relationship": "Linear fingerprint degree/separation, in judging. Here no fingerprint: a concentration rate function frontier."
+    },
+    {
+      "reference": "closed PR 3791 restrictJointDegree and PR 3783 mapExponents exact frontiers (merit-rejected)",
+      "relationship": "Degree-budget and exponent relabelling. Here no polynomial budget; an exact probability exponent classification."
+    },
+    {
+      "reference": "merged PR 3039 Vandermonde rank-kernel and PR 2288 checkMatrix syndrome exact frontiers (credited)",
+      "relationship": "Matrix/code classifications. Here no matrix or code; no ReedSolomon import."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Probability/FiniteChernoff.lean",
+      "relationship": "Pinned source of chernoffExp and its positivity/tail bounds; imported unchanged, no zero-iff/homogeneity/sandwich classification upstream."
+    }
+  ],
+  "research_direction": "Summit T1 concentration: exact ArkLib chernoffExp rate-function frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Probability/FiniteChernoff.lean",
+        "title": "ArkLib finite Chernoff exponent (pinned source)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines chernoffExp and proves positivity and product-law tail bounds; imported and classified here.",
+        "priority_evidence": "Pinned at 08dd9464 before this proof; credited/bricks/PR search on 2026-12-26 found no such frontier."
+      }
+    ],
+    "discovery_basis": "No credited submission, bricks entry or open/merged/closed PR states the chernoffExp exact frontier: searched 956 credited slugs, 3901 open+closed PR titles (chernoff/klfun/hellinger: 0), bricks index 947 (chernoffExp symbol and query: 0) and GitHub full-text chernoffExp/FiniteChernoff/klFun/Hellinger (0 hits) on 2026-12-26. Generic chernoff appears only in closed Lemma C PR 2147/2143 bodies without chernoffExp. Nearest: in-judging PR 3939 fingerprintPoly, merit-rejected PR 3791 jointDegree and 3783 mapExponents, credited PR 3039 Vandermonde and 2288 checkMatrix. None anchors to ArkLib.Data.Probability.FiniteChernoff. ArkLib proves positivity and tail bounds; the zero iff, homogeneity and sharp sandwich equality classification are new."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-chernoffexp-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-chernoffexp-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected this family by credited/bricks/open+closed PR competition search including GitHub full-text symbol search, different from the in-judging fingerprintPoly claim and credited Vandermonde/checkMatrix families, no ReedSolomon import; stated and proved the exact frontier in Lean 4.36.0 anchored to the pinned ArkLib declaration, verified lean --trust=0 exit 0 under simulated verifier B_ wrapping, axioms propext/Classical.choice/Quot.sound only, measured canonical pp.all size and per-leaf decide/simp/aesop/norm_num triviality recorded in gates."
+  },
+  "limitations": "The chernoffExp rate function and its elementary sandwich only: no QROM/QRPM security bound, duplex-sponge concentration theorem or milestone statement is claimed."
+}
