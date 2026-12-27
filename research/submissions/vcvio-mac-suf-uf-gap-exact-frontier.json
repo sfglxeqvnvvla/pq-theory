@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio MAC exact frontier - SUF-CMA advantage equals UF-CMA plus replay-gap probability, equality iff gap zero (formal)",
+  "claim": "Exact frontier for the pinned VCVio MAC interface in Lean 4.36.0 (imports [VCVio.CryptoFoundations.MacAlg], dependencies []), anchored to MacAlg.strongUnforgeableAdvantage, MacAlg.unforgeableAdvantage, MacAlg.forgeryRun and MacAlg.taggingLogContains of VCVio@27feb655, the Policy v7 Wave 2 stack for Summit T1. For every oracle spec, message, key and tag types with decidable equality, every MAC, runtime and chosen-message adversary, with no further hypotheses: (1) the SUF-CMA advantage equals the UF-CMA advantage plus exactly the probability of the replay-gap event, a valid tag on a previously queried message whose exact pair the tagging oracle never returned; (2) the two advantages are equal if and only if the gap probability is zero, and otherwise UF-CMA is strictly smaller; (3) a no-query adversary returning a fixed pair has equal SUF-CMA and UF-CMA advantages. Upstream proves only the inequality UF-CMA at most SUF-CMA; clauses (1)-(3) give the exact gap decomposition and its equality classification.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-27: 997 credited submission slugs (macalg, suf-uf, mac-gap zero; slug absent), bricks index 996 bricks (strongUnforgeableAdvantage zero), 4065 PR titles open+merged+closed (no MacAlg title; GitHub code search for strongUnforgeableAdvantage, taggingLogContains and MacGapExact zero in pq-theory, post-quantum-signatures and verified-ethereum). The exact replay-gap decomposition and equality iff are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MacAlg.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@27feb655): defines the MAC interface, UF-CMA and SUF-CMA experiments and advantages, and proves only UF-CMA at most SUF-CMA. Used declaration signatures verified identical to pinned source 2026-12-27."
+    },
+    {
+      "reference": "pq-theory PR #4077 (open)",
+      "relationship": "Summit T1 VCVio PRG balanced-fiber exact frontier. Pseudorandom generation, not MAC unforgeability."
+    },
+    {
+      "reference": "pq-theory PR #4072 (open)",
+      "relationship": "Summit T1 QuantumFoundations queryState exact frontier. Quantum query states, not MACs."
+    }
+  ],
+  "research_direction": "Summit T1 message authentication: exact SUF-CMA versus UF-CMA gap for the pinned VCVio MAC interface",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MacAlg.lean",
+        "title": "VCVio CryptoFoundations MacAlg (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: MacAlg, MacAlg.UnforgeableAdversary, MacAlg.unforgeableAdvantage, MacAlg.strongUnforgeableAdvantage, MacAlg.forgeryRun, MacAlg.taggingLogContains.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); used declaration signatures verified identical to pinned source 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: credited slugs 997, bricks 996 (strongUnforgeableAdvantage zero), PR titles 4065 open+merged+closed (no MacAlg title), GitHub code search zero for anchor symbols in pq-theory, post-quantum-signatures and verified-ethereum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-mac-suf-uf-gap-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-mac-suf-uf-gap-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search, designed the replay-gap decomposition, equality iff and no-query classification; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The decomposition concerns the pinned MAC games with a chosen-message tagging oracle; it characterizes the SUF-CMA/UF-CMA gap exactly and does not itself prove any concrete MAC secure. No milestone statement is claimed."
+}
