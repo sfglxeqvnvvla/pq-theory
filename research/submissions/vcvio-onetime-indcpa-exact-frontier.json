@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio one-time IND-CPA exact frontier - advantage is row distance, zero for all adversaries iff rows equal (formal)",
+  "claim": "Exact frontier for the pinned VCVio one-time IND-CPA game for symmetric encryption in Lean 4.36.0 (imports [VCVio.CryptoFoundations.SymmEncAlg.OneTimeINDCPA], dependencies []), anchored to SymmEncAlg, SymmEncAlg.IND_CPA_OneTime_Adversary, SymmEncAlg.IND_CPA_OneTime_Advantage and SymmEncAlg.perfectSecrecyCipherGivenMsgExperiment of VCVio@27feb655, the Policy v7 Wave 2 stack for Summit T1. For every message, key and finite ciphertext type with discrete measurable structure and every scheme encAlg in ProbComp, with no further hypotheses: (1) a fixed-message adversary with an arbitrary randomized distinguisher g has advantage exactly the absolute difference of the two ciphertext-row masses of the distinguisher outputting true; (2) every one-time IND-CPA adversary, with arbitrary randomized message choice, state and distinguisher, has advantage zero if and only if all ciphertext rows are equal as measures, the channel form of perfect secrecy; (3) an indicator distinguisher for a ciphertext set T has advantage exactly the absolute difference of the two row masses of T, the same after swapping the two challenge messages, and zero when the messages coincide; (4) for every pair of messages some indicator distinguisher is optimal among all deterministic distinguishers. The pinned module defines the game and states no theorem about it; clauses (1)-(4) give its exact boundary: one-time IND-CPA security is exactly equality of ciphertext rows, with the optimal test read off the rows.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-28: 1056 credited submission slugs on research (onetime, one-time, indcpa, ind-cpa, symmenc, perfect-secrecy, ciphertext-row all zero; slug absent), bricks index 1037 live bricks (IND_CPA_OneTime_Advantage, IND_CPA_OneTime_Game and SymmEncAlg zero), and 4240 PR titles open+merged+closed (265 open, 1098 merged; no ind-cpa, indcpa, symmetric-encryption, ciphertext-row or symmenc title; GitHub code search for IND_CPA_OneTime_Advantage, IND_CPA_OneTime_Game, perfectSecrecyCipherGivenMsgExperiment and SymmEncAlg zero in pq-theory, post-quantum-signatures and verified-ethereum). The nearest closed PRs are a Shannon key-size bound (#938) and a capped left-or-right challenger (#2998), different interfaces. The row-distance formula, all-adversaries-zero iff, indicator formula with swap invariance and optimal distinguisher for the pinned one-time IND-CPA game are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg/OneTimeINDCPA.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@27feb655): defines the one-time IND-CPA adversary, game and advantage, with no theorem about them. Built and verified from the pinned source bytes 2026-12-28; used declaration signatures identical to pinned."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg/Defs.lean",
+      "relationship": "Pinned Policy v7 upstream: defines SymmEncAlg and perfectSecrecyCipherGivenMsgExperiment, the ciphertext row of a fixed message. Built from pinned source bytes 2026-12-28."
+    },
+    {
+      "reference": "pq-theory PR #938 (closed)",
+      "relationship": "Shannon perfect secrecy key and ciphertext space size lower bounds, tight by one-time pad. A counting bound on space sizes, not the pinned one-time IND-CPA game, its advantage formula or the row-equality iff."
+    },
+    {
+      "reference": "pq-theory PR #2998 (closed)",
+      "relationship": "Left-or-right capped challenger exact frontier: accepted count, saturation iff and swap as bit flip for a query-capped challenger. Not the SymmEncAlg one-time IND-CPA advantage or ciphertext rows."
+    },
+    {
+      "reference": "pq-theory PR #4250 and PR #4252 (open)",
+      "relationship": "Summit T1 VCVio MAC SUF-CMA/UF-CMA replay-gap and PRG balanced-fiber exact frontiers, the two claims in judging. Message authentication and pseudorandom generation, not symmetric-encryption one-time IND-CPA."
+    }
+  ],
+  "research_direction": "Summit T1 symmetric encryption: exact boundary of the pinned VCVio one-time IND-CPA game and its perfect-secrecy row characterization",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg/OneTimeINDCPA.lean",
+        "title": "VCVio CryptoFoundations SymmEncAlg OneTimeINDCPA (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: SymmEncAlg.IND_CPA_OneTime_Adversary, SymmEncAlg.IND_CPA_OneTime_Game, SymmEncAlg.IND_CPA_OneTime_Advantage.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); module and its SymmEncAlg.Defs dependency compiled from the pinned source bytes and the root theorem verified against them 2026-12-28."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg/Defs.lean",
+        "title": "VCVio CryptoFoundations SymmEncAlg Defs (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: SymmEncAlg, SymmEncAlg.perfectSecrecyCipherGivenMsgExperiment.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); compiled from pinned source bytes 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-28: (1) credited submission slugs on research, 1056 slugs (onetime/one-time/indcpa/ind-cpa/symmenc/perfect-secrecy/ciphertext-row zero, slug absent); (2) bricks index 1037 live bricks via pnp bricks --symbol (IND_CPA_OneTime_Advantage, IND_CPA_OneTime_Game, SymmEncAlg zero); (3) 4240 PR titles open+merged+closed (265 open, 1098 merged; no ind-cpa/indcpa/symmetric-encryption/ciphertext-row/symmenc title), plus GitHub code search zero for anchor symbols in pq-theory, post-quantum-signatures and verified-ethereum, with nearest closed PRs #938 and #2998 distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-onetime-indcpa-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-onetime-indcpa-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms, GitHub code search across tracks), designed the row-distance formula, all-adversaries-zero iff row equality, indicator formula with swap invariance and optimal deterministic distinguisher; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The classification concerns the pinned one-time game in ProbComp with a finite ciphertext type carrying the discrete measurable structure; it characterizes the game exactly and does not itself prove any concrete scheme secure. No milestone statement is claimed."
+}
