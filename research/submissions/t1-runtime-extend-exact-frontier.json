@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: quantum runtime port-extension exact frontier - lossless iff, added steps recovered, call coherence (formal)",
+  "claim": "Exact frontier for extending a pinned VCVio quantum runtime by new ports in Lean 4.36.0 (imports [VCVio.Quantum.Comp.Combinators, Mathlib.Tactic], dependencies []), anchored to Quantum.QuantumRuntime.extend, Quantum.QuantumOracleSpec.sum, Quantum.QuantumRuntime.queryStep and queryEquivIn/queryEquivOut of VCVio@27feb655, the Policy v7 Wave 2 stack for Summit T1 (leanXMSS QROM strong unforgeability via VCVio#1547; ePrint 2025/2166 p. 50 extends the emulated oracle EO to EO^(Ext) by adjoining new ports). For every oracle specs s t, runtime R over s and added step families step' step'', with no further hypotheses: (1) the extended runtime answers every port of the sum spec exactly by Sum.rec of the original steps and the added steps; (2) a port of the extension is lossless exactly when the corresponding original or added step is lossless; (3) two extensions of R agree exactly when their added steps agree, so the added steps are recovered from the extension; (4) a call against the extension is exactly the original call at an old port and the framed added step at a new port; (5) iterating the extension answers the three port families by the three step families. Clauses (1)-(5) are the exact behaviour frontier of the EO-to-EO^(Ext) step: extension introduces no other behaviour, preserves losslessness port by port, and never confuses old and new ports.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-29: 1129 credited submission slugs on research (runtime-extend, runtimeextend, extend-runtime, eo-ext, disjoint-union, extended-runtime, runtime-extension, uspec, emulated-extend all zero; slug absent, double probe 404), bricks index 1120 live bricks (Quantum.QuantumRuntime.extend and the runtime-extension query matched zero), and 4452 PR titles open+merged+closed (235 open, 1171 merged; the same synonyms zero, GitHub code and PR search for QuantumRuntime.extend, QuantumOracleSpec.sum and RuntimeExtendExact zero in pq-theory). The pinned module proves only the four rfl lemmas extend_D, extend_init, extend_step_inl and extend_step_inr; the lossless iff, recovery of the added steps, queryStep call coherence and iterated extension coherence are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Combinators.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@27feb655): defines Quantum.QuantumRuntime.extend and Quantum.QuantumOracleSpec.sum. Combinators.lean and Runtime.lean verified byte-identical to pinned 2026-12-29; used declaration signatures identical to pinned."
+    },
+    {
+      "reference": "pq-theory PR #3797 and PR #3622 (closed)",
+      "relationship": "Exact trace frontier for pinned VCVio addRegister: scaled recovery and recovery iff when a register is adjoined. Adding a register, not adjoining oracle ports; trace recovery, not lossless/call coherence of a runtime extension."
+    },
+    {
+      "reference": "pq-theory PR #3938 (merged) and PR #2573 (closed)",
+      "relationship": "onFactor locality commutant, and cell-controlled record unitary entry formula (merit rejected). Factor placement and entry formulas, not the EO-to-EO^(Ext) port-extension classification."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact port-extension frontier of the pinned VCVio quantum runtime (EO to EO^(Ext))",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Combinators.lean",
+        "title": "VCVio Quantum Comp Combinators (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: Quantum.QuantumRuntime.extend, Quantum.QuantumOracleSpec.sum, Quantum.QuantumRuntime.queryStep, queryEquivIn, queryEquivOut.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); Combinators.lean and Runtime.lean byte-identical to pinned and the root theorem verified against pinned oleans 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-29: (1) credited submission slugs on research, 1129 slugs (runtime-extend and synonyms zero, slug absent); (2) bricks index 1120 live bricks via pnp bricks --symbol/--query (Quantum.QuantumRuntime.extend zero, extension query zero); (3) 4452 PR titles open+merged+closed (235 open, 1171 merged; synonyms zero), plus GitHub code/PR search zero for QuantumRuntime.extend and QuantumOracleSpec.sum in pq-theory, with nearest prior PRs distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-runtime-extend-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-runtime-extend-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms, GitHub search), designed the port-extension step, lossless-iff, added-step recovery, call coherence and iterated-extension classification; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The classification concerns adjoining new oracle ports to a pinned quantum runtime; it does not bound extraction error or claim a milestone statement."
+}
