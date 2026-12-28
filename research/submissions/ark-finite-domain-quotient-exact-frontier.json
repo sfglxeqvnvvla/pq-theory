@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib finite-domain quotient zero test exact frontier - false claim accepted at most min(d,|F|-1) points, attained (formal)",
+  "claim": "Exact frontier for the pinned ArkLib finite-domain quotient zero test in Lean 4.36.0 (imports [ArkLib.Data.Polynomial.FiniteDomainQuotient, Mathlib.Tactic], dependencies []), anchored to Polynomial.ZeroOn, Polynomial.sub_mul_nodal_ne_zero, Polynomial.natDegree_sub_mul_nodal_le and FiniteDomainQuotient.Domain of ArkLib@08dd9464, the Policy v7 Wave 2 stack for Summit T5 Reed-Solomon proximity testing. For every finite field F, domain S and degree budget d, with no further hypotheses: (1) a false vanishing claim g of degree at most d with candidate quotient q of degree at most d - |S| is accepted by the quotient identity check exactly at the roots of the residual g - q * nodal S, hence at most min(d, |F| - 1) points; the acceptance probability is therefore at most min(d, |F| - 1) / |F|, sharpening the pinned d / |F| bound, which is not sharp when d reaches |F| because the residual is nonzero at a domain point; (2) for nonempty S with |S| at most d this maximum is attained by an explicit false claim, a product of min(d, |F| - 1) linear factors avoiding one domain point with quotient zero; (3) a certified domain evaluation FiniteDomainQuotient.Domain.evalNodal vanishes exactly on its points. Clauses (1)-(3) give the exact soundness frontier of the quotient zero test used in WHIR-style proximity testing.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-28: 1093 credited submission slugs on research (finite-domain-quotient, quotient-zero-test, zero-on, nodal-quotient all zero; slug absent), bricks index 1079 live bricks (FiniteDomainQuotient, ZeroOn, zeroOn_iff_nodal_dvd zero), and 4327 PR titles open+merged+closed (242 open, 1135 merged; no finite-domain quotient or quotient zero test title; GitHub search for FiniteDomainQuotient and zeroOn_iff_nodal_dvd zero in pq-theory). The pinned module proves the d / |F| acceptance bound and quotient identity for honest claims; the exact acceptance count, the sharp min(d, |F| - 1) maximum with attainment, and the certified-domain vanishing iff are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FiniteDomainQuotient.lean",
+      "relationship": "Pinned Policy v7 upstream (ArkLib@08dd9464): defines Polynomial.ZeroOn, the quotient zero test, its d / |F| acceptance bound and FiniteDomainQuotient.Domain. Built and verified from the pinned source bytes 2026-12-28; used declaration signatures identical to pinned."
+    },
+    {
+      "reference": "pq-theory PR #4250 (closed) and PR #4252 (open)",
+      "relationship": "VCVio MAC SUF-CMA/UF-CMA replay-gap (merit rejected 2026-12-28) and PRG balanced-fiber exact frontiers. Generic VCVio security games, not the ArkLib quotient zero test or Reed-Solomon proximity soundness."
+    },
+    {
+      "reference": "pq-theory PR #3956 (closed)",
+      "relationship": "ArkLib SubsetAgreement sharp bound, merit rejected. Agreement probability sharpness for a different ArkLib interface, not finite-domain quotient acceptance counts."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact soundness frontier of the pinned ArkLib finite-domain quotient zero test",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Polynomial/FiniteDomainQuotient.lean",
+        "title": "ArkLib Data Polynomial FiniteDomainQuotient (pinned Policy v7 upstream)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: Polynomial.ZeroOn, Polynomial.sub_mul_nodal_ne_zero, Polynomial.natDegree_sub_mul_nodal_le, FiniteDomainQuotient.Domain.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (ArkLib@08dd9464); module and its 143-module pinned chain compiled from pinned source bytes and the root theorem verified against them 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-28: (1) credited submission slugs on research, 1093 slugs (finite-domain-quotient/quotient-zero-test/zero-on/nodal-quotient zero, slug absent); (2) bricks index 1079 live bricks via pnp bricks --symbol/--query (FiniteDomainQuotient, ZeroOn, zeroOn_iff_nodal_dvd zero); (3) 4327 PR titles open+merged+closed (242 open, 1135 merged; no finite-domain quotient title), plus GitHub PR search zero for FiniteDomainQuotient and zeroOn_iff_nodal_dvd in pq-theory, with nearest prior PRs distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ark-finite-domain-quotient-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ark-finite-domain-quotient-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms, GitHub search), designed the exact acceptance count, sharp min(d, |F| - 1) maximum with explicit attainment and certified-domain vanishing iff; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The classification concerns the pinned quotient identity check over a finite field with a fixed candidate quotient; the probability form divides the exact acceptance count by |F|. No milestone statement is claimed."
+}
