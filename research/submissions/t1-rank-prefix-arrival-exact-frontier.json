@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: rank-prefix arrival exact frontier - selected-port support, history invariant, budget threshold, first-arrival independence (formal)",
+  "claim": "Exact arrival frontier for the pinned VCVio rank-prefix instrument in Lean 4.36.0 (imports [VCVio.Quantum.Comp.RankPrefix], dependencies []), anchored to Quantum.QuantumComp.rankPrefix and Quantum.QueryArrival of VCVio@27feb655, the Policy v7 Wave 2 stack for Summit T1 (quantum strong unforgeability of leanXMSS in QROM/QRPM, where extraction and one-way-to-hiding arguments stop an adversary immediately before its rank-n selected oracle call and read the incoming register and classical history). For every oracle spec, local signature, leaf family, history type, held register D, port selection, history updates and step interpretations, with no further hypotheses: (1) a nonzero arrival branch occurs only at a selected port, and its recorded history satisfies every history invariant closed under the local and query history updates; (2) if no port is selected the rank-prefix instrument fails at every rank; (3) at or beyond a syntactic single-port query budget the instrument fails; (4) the first-arrival instrument depends only on steps before the first selected call, not on the selected call semantics; (5) every rank-prefix instrument either fails or has a nonzero arrival branch. Clauses (1)-(5) are the exact frontier of adaptive prefixes before selected calls: where arrivals can occur, when none occur, and what the first arrival depends on.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-31: 1263 credited submission slugs on research (rank-prefix, rankprefix, query-arrival, arrival, selected-call, prefix-instrument, first-arrival and synonyms all zero; slug absent, double probe 404), bricks index (Quantum.QuantumComp.rankPrefix and Quantum.QueryArrival symbols matched zero), and 4795 PR titles open+merged+closed (230 open, 1305 merged; the same synonyms zero; GitHub code search for rankPrefix and QueryArrival zero in pq-theory, PR search one closed history-hybrid neighbour distinguished below). The pinned module proves the budget threshold and first-arrival independence separately; the selected-port support with history invariant, the no-selected-port failure classification, and the fail-or-arrival dichotomy are new, and the five clauses together are the exact arrival frontier as one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/RankPrefix.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@27feb655): defines QueryArrival and QuantumComp.rankPrefix and proves the budget threshold and first-arrival independence. RankPrefix.lean, Runtime.lean and QueryBound.lean verified byte-identical to pinned 2026-12-31; used declaration signatures identical to pinned."
+    },
+    {
+      "reference": "pq-theory PR #3398 (closed, unmerged) and PR #4735 (open)",
+      "relationship": "History-hybrid first-stop transfer and first-stop mass exact frontier: both stop before the first selected call for a fixed history event, not the rank-n arrival instrument for arbitrary selection, history updates and steps, and neither states selected-port support, the history invariant, no-selected failure or the fail-or-arrival dichotomy."
+    },
+    {
+      "reference": "pq-theory credited adaptive-prefix potential slugs (PR #4265, PR #4128, both merged)",
+      "relationship": "Adaptive-prefix stopping potentials for a constant target count in the sponge/QROM potential accounting, not the rank-prefix arrival instrument, its branch support or its failure classification."
+    }
+  ],
+  "research_direction": "Summit T1 QROM/QRPM extraction: exact rank-prefix arrival frontier (support, history invariant, budget threshold, first-arrival independence)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/RankPrefix.lean",
+        "title": "VCVio Quantum Comp RankPrefix (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: Quantum.QuantumComp.rankPrefix, Quantum.QueryArrival.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); RankPrefix.lean, Runtime.lean and QueryBound.lean byte-identical to pinned and the root theorem verified against pinned oleans 2026-12-31."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-31: (1) credited submission slugs on research, 1263 slugs (rank-prefix/rankprefix/query-arrival/arrival/selected-call/prefix-instrument/first-arrival zero, slug absent, double probe 404); (2) bricks index via pnp bricks --symbol/--query (Quantum.QuantumComp.rankPrefix, Quantum.QueryArrival matched zero); (3) 4795 PR titles open+merged+closed (230 open, 1305 merged; synonyms zero except distinguished adaptive-prefix potential neighbours), plus GitHub code search zero and PR search one closed neighbour for the anchor declarations in pq-theory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-rank-prefix-arrival-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-rank-prefix-arrival-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms, GitHub search, neighbour verdicts), designed the selected-port support, history invariant, no-selected failure and fail-or-arrival dichotomy frontier; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The frontier characterizes the rank-prefix arrival instrument for arbitrary selection, history updates and step interpretations; it does not prove a leanXMSS unforgeability bound or claim a milestone statement."
+}
