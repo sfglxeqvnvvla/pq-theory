@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: BitZ bitification exact frontier - range iff, zero-set classification, sharp combo count, digit recovery (formal)",
+  "claim": "Exact bitification frontier for the pinned ArkLib BitZ witness bitification in Lean 4.36.0 (imports [ArkLib.Commitments.Functional.BitZ.Bitification, Mathlib.Tactic], dependencies []), anchored to BitZ.boundedCombos, BitZ.bitMatrix and BitZ.coeffBits of ArkLib@08dd9464, the Policy v7 Wave 2 stack for Summit T5 (Reed-Solomon proximity and list decoding, where BitZ [BGKLSW26] commits to a bit vector for a list-decoding witness and the bitification matrix L = I tensor (1,2,...,2^(B-1)) tensor gamma of Definition 4.9 / Lemma 4.12 must lose no witness and create none). For every commutative semiring S, finite row and generator index types, family gamma and bit length B, with no further hypotheses: (1) a vector f has all entries in boundedCombos gamma B if and only if f is the bitification matrix applied to a vector of bits, so the bitified claim has exactly the original witnesses; (2) boundedCombos gamma B is the singleton {0} if and only if B = 0 or every gamma j is zero; (3) the number of bounded combinations is at most (2^B)^(card M); (4) this count is sharp, attained by the coordinate family in M -> Nat; (5) the digit map coeffBits is injective on coefficient matrices bounded by 2^B, and (6) the weighted digit sum recovers each bounded coefficient exactly. Clauses (1)-(6) are the exact frontier of bitification: range, degeneracy, sharp size, and lossless digit encoding.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2026-12-30: 1226 credited submission slugs on research (bitz, bitification, bounded-combos, bit-matrix, coeff-bits and synonyms all zero; slug absent, double probe 404), bricks index (BitZ.boundedCombos and BitZ.bitMatrix symbols matched zero), and 4728 PR titles open+merged+closed (247 open, 1268 merged; the same synonyms zero except the distinguished BitZ Round 2 neighbours below; GitHub code and PR search for boundedCombos, bitMatrix, coeffBits and Bitification zero in pq-theory). The pinned module proves closure, existence of a bitification and satisfiability preservation separately; the range iff as one statement, the zero-set classification, the sharp combination count with its attaining family, and digit injectivity with exact recovery are new as one frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Commitments/Functional/BitZ/Bitification.lean",
+      "relationship": "Pinned Policy v7 upstream (ArkLib@08dd9464): defines boundedCombos, bitMatrix, coeffBits and proves closure, exists_bitification and satisfiability preservation. Bitification.lean, Data/Matrix/DotProduct.lean and Data/Nat/BitSum.lean verified byte-identical to pinned 2026-12-30; used declaration signatures identical to pinned."
+    },
+    {
+      "reference": "pq-theory PR #3997 and PR #3846 (both closed, unmerged)",
+      "relationship": "BitZ Round 2 witness aliasing under characteristic shifts and Round 2 tensor recovery under CRT overflow relaxation. Both concern the Round 2 claim equations, not the bitification range, bounded-combination count, zero-set classification or digit recovery stated here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding: exact BitZ bitification frontier (range, degeneracy, sharp count, digit recovery)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Commitments/Functional/BitZ/Bitification.lean",
+        "title": "ArkLib Commitments Functional BitZ Bitification (pinned Policy v7 upstream)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: BitZ.boundedCombos, BitZ.bitMatrix, BitZ.coeffBits.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (ArkLib@08dd9464); Bitification.lean, DotProduct.lean and BitSum.lean byte-identical to pinned and the root theorem verified against pinned oleans 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-30: (1) credited submission slugs on research, 1226 slugs (bitz/bitification/bounded-combos/bit-matrix/coeff-bits zero, slug absent, double probe 404); (2) bricks index via pnp bricks --symbol/--query (BitZ.boundedCombos, BitZ.bitMatrix matched zero); (3) 4728 PR titles open+merged+closed (247 open, 1268 merged; synonyms zero except distinguished BitZ Round 2 neighbours #3997/#3846 closed unmerged), plus GitHub code/PR search zero for the anchor declarations in pq-theory."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bitz-bitification-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-bitz-bitification-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms, GitHub search, neighbour verdicts), designed the range-iff, zero-set classification, sharp combination count and digit recovery frontier; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "The frontier characterizes bitification range, degeneracy, size and digit encoding for an arbitrary generator family; it does not prove the BitZ protocol rounds or claim a milestone statement."
+}
