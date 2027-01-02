@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: deterministic oracle call exact frontier - pure basis read, exact outcome mass, single-query bound and composition (formal)",
+  "claim": "Exact frontier for a deterministic oracle call in the pinned VCVio stack in Lean 4.36.0 (imports [VCVio.Quantum.Oracle.DeterministicCalls], dependencies []), anchored to Quantum.QComp.callBasis of VCVio@27feb655, the Policy v7 Wave 2 stack for Summit T1 (quantum strong unforgeability of leanXMSS in QROM/QRPM, where a classical oracle answer is read through a basis call). Assume the port step is exactly a relabelling of the input by e followed by the fixed classical result. Then, with no further hypotheses: (1) the step is lossless; (2) for every read-out, the basis call run is exactly the pure instrument returning read (e a) result; (3) the exact outcome mass: the observed distribution gives the singleton of that value mass ofReal of the product of the input and runtime-init trace weights, and zero to every other value; (4) the basis call is lossless and within the single-query budget Pi.single p 1; (5) composition: post-processing the basis call by any pure g returns exactly g (read (e a) result). Clauses (1)-(5) are the exact run, mass, budget and composition frontier of a deterministic classical oracle call.",
+  "novelty": "Uncovered anchor interface, by fresh three-gate search 2027-01-02: 1405 credited submission slugs on research (deterministic/callbasis zero, slug probe 404; the two basis-read credited slugs are Kraus-Gram and block-projector rank, different anchors), bricks symbol Quantum.QComp.callBasis matched 0, 5175 pull requests (197 open, 1446 merged) with no deterministic basis-call frontier (the only callBasis PR #2932 is closed basis-read joint repeatability, a different statement). The new step is the exact frontier of the deterministic call itself: pure run, exact singleton outcome mass with zero elsewhere, single-query bound, and pure post-processing composition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/DeterministicCalls.lean",
+      "relationship": "Pinned upstream module with the deterministic-step run identities; it does not state the exact singleton outcome mass, the single-query budget package, or pure post-processing composition proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2932 (classical basis-read joint repeatability, closed)",
+      "relationship": "Joint repeatability of two basis reads; different statement, no deterministic-step pure run or outcome-mass classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5198 (t1-uniform-sampled-oracle-exact-frontier, open)",
+      "relationship": "Uniform sampled oracle law; different anchor, no deterministic basis call."
+    }
+  ],
+  "research_direction": "Summit T1 QROM/QRPM deterministic oracle: exact deterministic basis-call frontier (pure run, outcome mass, query bound)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/DeterministicCalls.lean",
+        "title": "VCVio Quantum Oracle DeterministicCalls (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declaration anchoring the root theorem: Quantum.QComp.callBasis.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 (VCVio@27feb655); root theorem verified against pinned oleans 2027-01-02."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2027-01-02: (1) credited submission slugs on research, 1405 slugs (deterministic/callbasis zero, slug probe 404); (2) bricks index via pnp bricks --symbol (Quantum.QComp.callBasis matched zero); (3) 5175 PR titles open+merged+closed (197 open, 1446 merged; only callBasis hit #2932 closed joint repeatability, different statement)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-deterministic-call-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-deterministic-call-exact-frontier.json; locally the artifact source wrapped in a fresh namespace compiles under Lean 4.36.0 --trust=0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search, stated the exact deterministic basis-call run/mass/budget/composition frontier, and proved it in Lean against the pinned VCVio declarations."
+  },
+  "limitations": "The frontier assumes the port step is exactly a relabelling plus a fixed classical result; genuinely quantum oracle steps with superposition answers need the general queryStep machinery, and it does not by itself give a concrete QROM security bound for leanXMSS."
+}
